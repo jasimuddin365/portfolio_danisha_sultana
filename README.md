@@ -12,6 +12,7 @@ assets/danisha-sultana.jpg    profile photo
 assets/Danisha-Sultana-CV.pdf downloadable CV
 assets/gallery/               Research & Academic Activities photos
 .nojekyll                     serve files as-is on GitHub Pages
+vercel.json                   Vercel settings (clean URLs, caching headers)
 ```
 
 ## Sections
@@ -29,7 +30,8 @@ Then open http://localhost:8000.
 ## Deploy
 
 - **GitHub Pages:** Settings → Pages → Source: *Deploy from a branch* → `main` / `(root)`.
-- **Vercel / Netlify:** import the repository; framework *Other*, no build command, output directory `.` (root).
+- **Vercel:** import the repository at vercel.com/new. Framework preset *Other*, root directory `./`, no build command, output directory left empty (serves the repository root). `vercel.json` adds clean URLs and asset caching. Every push to `main` redeploys production.
+- **Netlify:** import the repository; no build command, publish directory `.`.
 
 ## Updating
 
