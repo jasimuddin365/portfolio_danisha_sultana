@@ -10,8 +10,8 @@ export default {
     path: '/',
     title: 'Danisha Sultana',
     description:
-      'Danisha Sultana, research assistant in Environmental Science and Technology at Jashore University of Science and Technology, Bangladesh, working on microplastic contamination in the environment and food.',
-    ogTitle: 'Danisha Sultana · Environmental Science Researcher',
+      'Danisha Sultana, early-career researcher and research assistant in Environmental Science and Technology at Jashore University of Science and Technology, Bangladesh, working on microplastic contamination in the environment and food.',
+    ogTitle: 'Danisha Sultana · Early-Career Environmental Researcher',
     ogDescription:
       'Research assistant in Environmental Science and Technology at JUST, Bangladesh, working on microplastics, environmental contamination and environmental management.',
   },
@@ -32,7 +32,7 @@ export default {
   },
 
   hero: {
-    eyebrow: 'Research Assistant · Environmental Science & Technology · JUST',
+    eyebrow: 'Early-career researcher · Research Assistant · JUST',
     tagline: 'Tracing microplastics through the environment',
     ledeHtml:
       'I study how microplastics contaminate the environment and the food chain in Bangladesh, from river sediments, poultry feed and leafy vegetables to dairy products, wheat flour and bakery products, at <strong>Jashore University of Science and Technology</strong>.',
@@ -55,9 +55,9 @@ export default {
     label: 'About',
     heading: 'Focused on environmental contamination and environmental management',
     paragraphs: [
-      'I am a highly motivated Environmental Science graduate with a Bachelor of Science degree from Jashore University of Science and Technology (JUST). My work centres on environmental contamination and environmental management.',
+      'I am an early-career researcher and Environmental Science graduate with a Bachelor of Science degree from Jashore University of Science and Technology (JUST). My work centres on environmental contamination and environmental management.',
       'I am currently working as a research assistant in Environmental Science and Technology at JUST. My research looks at microplastic contamination in the environment: how much is present, what it is made of, and what it means for human health.',
-      'I aim to secure a master’s fellowship in a relevant discipline, so I can strengthen my research expertise and contribute to impactful scientific research.',
+      'I aim to secure a master’s fellowship in a relevant discipline, so I can strengthen my research expertise and contribute to impactful research.',
     ],
     photoCaption: 'Beside a mural on nature and biodiversity.',
     photoAlt: 'Danisha Sultana standing in front of a painted mural about nature and biodiversity',
