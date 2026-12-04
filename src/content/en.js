@@ -166,7 +166,7 @@ export default {
       poster: {
         name: 'poster session',
         kind: 'Poster session',
-        caption: 'With my poster on microplastics in poultry feed at a postgraduate poster session.',
+        caption: 'With my poster on microplastics in poultry feed at a graduate poster session.',
         alt: 'Danisha Sultana standing beside a research poster on microplastics in poultry feed',
       },
     },
