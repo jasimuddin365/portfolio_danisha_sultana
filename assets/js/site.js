@@ -75,6 +75,40 @@
     setTimeout(function () { requestAnimationFrame(step); }, 350);
   });
 
+  /* Rotating research topics in the hero */
+  var rot = document.querySelector('.rotator');
+  if (rot && !calm) {
+    var words = JSON.parse(rot.getAttribute('data-words')), wi = 0, wEl = rot.querySelector('.rot-word');
+    setInterval(function () {
+      wEl.classList.add('out');
+      setTimeout(function () { wi = (wi + 1) % words.length; wEl.textContent = words[wi]; wEl.classList.remove('out'); wEl.classList.add('in'); requestAnimationFrame(function () { requestAnimationFrame(function () { wEl.classList.remove('in'); }); }); }, 320);
+    }, 2600);
+  }
+
+  /* Portrait tilts toward the pointer */
+  var scope = document.querySelector('.scope');
+  if (scope && !calm && window.matchMedia('(hover: hover)').matches) {
+    scope.addEventListener('pointermove', function (e) {
+      var r = scope.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      scope.style.setProperty('--rx', (-y * 10).toFixed(2) + 'deg'); scope.style.setProperty('--ry', (x * 12).toFixed(2) + 'deg');
+    });
+    scope.addEventListener('pointerleave', function () { scope.style.setProperty('--rx', '0deg'); scope.style.setProperty('--ry', '0deg'); });
+  }
+
+  /* Cards light up where the pointer is */
+  if (window.matchMedia('(hover: hover)').matches) {
+    document.querySelectorAll('.pub, .interest, .study, .conf, .course, .contact-row').forEach(function (c) {
+      c.classList.add('spot');
+      c.addEventListener('pointermove', function (e) { var r = c.getBoundingClientRect(); c.style.setProperty('--mx', (e.clientX - r.left) + 'px'); c.style.setProperty('--my', (e.clientY - r.top) + 'px'); });
+    });
+  }
+
+  /* Floating back-to-top button */
+  var topBtn = document.getElementById('to-top');
+  topBtn.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: calm ? 'auto' : 'smooth' }); document.querySelector('.brand').focus({ preventScroll: true }); });
+  function onTop() { topBtn.classList.toggle('show', window.scrollY > window.innerHeight * 0.9); }
+  window.addEventListener('scroll', onTop, { passive: true }); onTop();
+
   /* Publication topic filters */
   var pfs = document.querySelectorAll('.pf'), pubs = document.querySelectorAll('.pub[data-topics]'), countEl = document.getElementById('pub-count');
   pfs.forEach(function (b) {

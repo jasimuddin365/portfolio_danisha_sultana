@@ -35,7 +35,9 @@ export default {
 
   hero: {
     eyebrow: 'Early-career researcher · Research Assistant · JUST',
-    tagline: 'Tracing microplastics through the environment',
+    tagline: 'Tracing microplastics through',
+    // Rotate after the tagline; the first one shows when scripts are off.
+    taglineWords: ['the environment', 'our food', 'river sediments', 'workers’ hands'],
     ledeHtml:
       'I study how microplastics contaminate the environment and the food chain in Bangladesh, from river sediments, poultry feed, leafy vegetables and dairy products to the hands of informal plastic recycling workers, at <strong>Jashore University of Science and Technology</strong>.',
     ctaPublications: 'Read my publications',
@@ -242,5 +244,6 @@ export default {
     themeToLight: 'Switch to light mode',
     photoViewer: 'Photo viewer',
     closePhoto: 'Close photo',
+    toTop: 'Back to top',
   },
 };

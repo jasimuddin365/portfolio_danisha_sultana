@@ -112,7 +112,7 @@ function hero(t, base) {
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <span class="eyebrow mono">${esc(h.eyebrow)}</span>
-        <h1 id="hero-title">${esc(profile.name)}<span class="thin">${esc(h.tagline)}</span></h1>
+        <h1 id="hero-title">${esc(profile.name)}<span class="thin">${esc(h.tagline)} <span class="rotator" data-words="${esc(JSON.stringify(h.taglineWords))}"><span class="rot-word">${esc(h.taglineWords[0])}</span></span></span></h1>
         <p class="hero-lede">${h.ledeHtml}</p>
         <div class="actions">
           <a class="btn btn-primary" href="#publications">${ICON.book} ${esc(h.ctaPublications)}</a>
@@ -129,6 +129,7 @@ function hero(t, base) {
         </div>
       </div>
 
+      <div class="hero-glow" aria-hidden="true"><span></span><span></span></div>
       <figure class="scope" aria-label="${esc(h.portraitLabel)}" style="margin:0">
         <div class="scope-lens"><img src="${base}${profile.photo.src}" alt="${esc(h.portraitAlt)}" width="${profile.photo.width}" height="${profile.photo.height}" fetchpriority="high"></div>
       </figure>
@@ -429,6 +430,8 @@ ${contact(t)}
   <button type="button" class="lb-close" id="lb-close" aria-label="${esc(t.ui.closePhoto)}">✕</button>
   <figure class="lb-fig"><img id="lb-img" alt=""><figcaption id="lb-cap"></figcaption></figure>
 </div>
+
+<button type="button" class="to-top" id="to-top" aria-label="${esc(t.ui.toTop)}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg></button>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
