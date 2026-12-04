@@ -44,7 +44,6 @@ export default {
     ],
     portraitLabel: 'Portrait of Danisha Sultana',
     portraitAlt: 'Portrait of Danisha Sultana',
-    specimenTag: 'Sample · DS-01',
   },
 
   about: {
@@ -62,8 +61,8 @@ export default {
   research: {
     label: 'Research',
     heading: 'Research experience',
-    intro: 'Thesis research at undergraduate and graduate level, both on microplastics in the Bangladeshi food chain.',
-    status: { ongoing: 'Ongoing', submitted: 'Submitted' },
+    intro: 'Research at undergraduate and graduate level, both on microplastics in the Bangladeshi food chain.',
+    status: { ongoing: 'Ongoing' },
     meta: { msc: 'M.Sc research · JUST', bsc: 'B.Sc research · JUST' },
     // {title} and {authors} are filled from profile.js
     posterNoteHtml: 'Presented as the poster <em>“{title}”</em> ({authors}), with Danisha as corresponding author.',

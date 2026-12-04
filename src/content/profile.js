@@ -83,7 +83,6 @@ export const research = [
     id: 'bsc',
     level: 'B.Sc',
     title: 'Assessing Microplastics Contamination in Commercial Poultry Feed: A Study from Bangladesh',
-    statusClass: 'submitted',
     poster: {
       title: 'Contaminated Feed, Contaminated Food: Microplastics Detected in Poultry Feed Across Bangladesh',
       authors: 'Danisha Sultana, Tapos Kumar Chakraborty and Gopal Chandra Ghosh',

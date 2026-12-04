@@ -96,11 +96,7 @@ function hero(t, base) {
       </div>
 
       <figure class="scope" aria-label="${esc(h.portraitLabel)}" style="margin:0">
-        <canvas id="particles" aria-hidden="true"></canvas>
-        <div class="scope-ticks" aria-hidden="true"></div>
         <div class="scope-lens"><img src="${base}${profile.photo.src}" alt="${esc(h.portraitAlt)}" width="${profile.photo.width}" height="${profile.photo.height}" fetchpriority="high"></div>
-        <span class="specimen-tag mono" aria-hidden="true">${esc(h.specimenTag)}</span>
-        <span class="scale-bar mono" aria-hidden="true"><i></i>100 µm</span>
       </figure>
     </div>
   </section>`;
@@ -127,7 +123,7 @@ function researchSection(t) {
             <div>
               <h3>${esc(item.title)}</h3>
               <div class="study-meta">
-                <span class="status ${item.statusClass}">${esc(r.status[item.statusClass])}</span>
+                ${item.statusClass ? `<span class="status ${item.statusClass}">${esc(r.status[item.statusClass])}</span>` : ''}
                 <span class="mono">${esc(r.meta[item.id])}</span>
               </div>${
                 item.poster
