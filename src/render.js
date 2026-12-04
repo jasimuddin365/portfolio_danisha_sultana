@@ -111,7 +111,7 @@ function hero(t, base) {
           ${profile.links.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(h.links[l.id])} ${ICON.out}</a></li>`).join('\n          ')}
           <li><a href="mailto:${profile.email}">${esc(h.links.email)} ${ICON.out}</a></li>
         </ul>
-        <p class="hero-now"><span class="mono hero-now-label">${esc(h.currentLabel)}</span><span>${fill(h.currentHtml, { title: esc(research[0].title) })}</span></p>
+        <p class="hero-now"><span class="mono hero-now-label">${esc(h.currentLabel)}</span><span>${fill(h.currentHtml, { title: esc(profile.current) })}</span></p>
         <div class="facts">
           ${facts}
         </div>

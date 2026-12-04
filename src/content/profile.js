@@ -11,6 +11,9 @@ export const profile = {
   cvFile: 'assets/Danisha-Sultana-CV.pdf',
   photo: { src: 'assets/danisha-sultana.jpg', width: 720, height: 864 },
   siteUrl: 'https://portfoliodanishasultana.vercel.app',
+  // What I am working on now, shown in the hero.
+  current:
+    'Microplastics on the Hands of Informal Plastic Recycling Workers in Jashore, Bangladesh: Exposure Assessment, Worker Awareness and Implications for a Safe Circular Economy',
   // Public profiles, in the order they are shown.
   links: [
     { id: 'scholar', url: 'https://scholar.google.com/citations?user=SlG5B0oAAAAJ&hl=en' },

@@ -44,8 +44,8 @@ export default {
     profilesLabel: 'Profiles',
     links: { scholar: 'Google Scholar', linkedin: 'LinkedIn', email: 'Email' },
     currentLabel: 'Currently',
-    // {title} is the current research project from profile.js
-    currentHtml: 'Research assistant on <em>{title}</em>',
+    // {title} is the current project from profile.js
+    currentHtml: '<em>{title}</em>',
     facts: [
       { value: '3', label: 'Journal articles' },
       { value: '2', label: 'National conferences' },
