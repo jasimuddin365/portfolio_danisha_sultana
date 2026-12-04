@@ -271,6 +271,12 @@ footer { padding-block: 32px 40px; border-top: 1px solid var(--line); color: var
   .contact-row { grid-template-columns: auto minmax(0, 1fr); }
   .contact-row .copy { grid-column: 1 / -1; justify-self: start; }
 }
+.seminars { margin-top: 32px; }
+.seminars-title { color: var(--muted); text-transform: uppercase; font-weight: 500; font-size: 0.78rem; letter-spacing: .06em; }
+.seminars ul { list-style: none; margin: 12px 0 0; padding: 0; border-top: 1px solid var(--line); }
+.seminars li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; padding: 14px 0; border-bottom: 1px solid var(--line); font-weight: 500; }
+.seminars li span:first-child { min-width: 0; flex: 1 1 280px; }
+
 /* Activities gallery: justified row, each photo keeps its own aspect ratio */
 .study-note { margin-top: 12px; color: var(--muted); font-size: 0.97rem; max-width: 70ch; }
 .gallery { display: flex; gap: 16px; margin-top: 28px; align-items: flex-start; }
@@ -345,7 +351,7 @@ footer { padding-block: 32px 40px; border-top: 1px solid var(--line); color: var
         <div class="facts">
           <div><b>B.Sc</b><span>CGPA 3.54 / 4.00</span></div>
           <div><b>M.Sc</b><span>In progress</span></div>
-          <div><b>J. Hazard. Mater.</b><span>Co-authored article</span></div>
+          <div><b>2 journal articles</b><span>Elsevier, 2026</span></div>
         </div>
       </div>
 
@@ -418,7 +424,7 @@ footer { padding-block: 32px 40px; border-top: 1px solid var(--line); color: var
       <div class="sec-label mono"><span class="num">03</span>Publications</div>
       <div class="sec-body">
         <h2 id="pubs-title">Conference &amp; Journal Publications</h2>
-        <p class="sec-intro">A peer-reviewed journal article and two national seminars in environmental science.</p>
+        <p class="sec-intro">Peer-reviewed journal articles on microplastics in food and the environment, followed by national seminars she has taken part in.</p>
         <div class="pubs">
           <article class="pub featured">
             <div class="pub-head">
@@ -446,21 +452,35 @@ footer { padding-block: 32px 40px; border-top: 1px solid var(--line); color: var
 
           <article class="pub">
             <div class="pub-head">
-              <span class="status event">Seminar &amp; training</span>
-              <span class="pub-type mono">National seminar</span>
+              <span class="status published">Published</span>
+              <span class="pub-type mono">Journal article · Co-author · Open access</span>
             </div>
-            <h3>National Seminar and Training on Challenges in Environmental Science and Technology</h3>
-            <p class="pub-note">Listed on the CV as a national seminar and training programme. No published paper, proceedings entry or DOI could be found online for this item, so no publication link is shown.</p>
+            <h3>Microplastic contamination in commercial and traditional dairy products: occurrence, characteristics, and potential risk</h3>
+            <p class="pub-authors">Sadia Sultana Mitu, Gopal Chandra Ghosh, Tapos Kumar Chakraborty, Samina Zaman, Seiya Hanamoto, Yongkui Yang, Marfiah Ab Wahid, Ismail M. Rahman, Md Hasibuzzaman, Jarin Tasnim Asha, Sojib Islam, <span class="me">Danisha Sultana</span>, Mahfuz Ahmmed</p>
+            <dl>
+              <dt>Journal</dt><dd class="pub-venue">Current Research in Food Science (Elsevier)</dd>
+              <dt>Volume</dt><dd>12, Article 101330</dd>
+              <dt>Year</dt><dd>2026 (online 28 January 2026)</dd>
+              <dt>DOI</dt><dd><a href="https://doi.org/10.1016/j.crfs.2026.101330" target="_blank" rel="noopener" class="mono">10.1016/j.crfs.2026.101330</a></dd>
+            </dl>
+            <div class="pub-foot">
+              <a class="btn btn-primary" href="https://doi.org/10.1016/j.crfs.2026.101330" target="_blank" rel="noopener">
+                View Publication
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+              <a class="link-arrow" href="https://www.sciencedirect.com/science/article/pii/S2665927126000304" target="_blank" rel="noopener">ScienceDirect page
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              </a>
+            </div>
           </article>
+        </div>
 
-          <article class="pub">
-            <div class="pub-head">
-              <span class="status event">Seminar &amp; workshop</span>
-              <span class="pub-type mono">National seminar</span>
-            </div>
-            <h3>National Seminar and Workshop on Chemical Safety and Laboratory Management</h3>
-            <p class="pub-note">Listed on the CV as a national seminar and workshop. No published paper, proceedings entry or DOI could be found online for this item, so no publication link is shown.</p>
-          </article>
+        <div class="seminars">
+          <h3 class="seminars-title mono">Seminars &amp; training</h3>
+          <ul>
+            <li><span>National Seminar and Training on Challenges in Environmental Science and Technology</span><span class="status event">Seminar &amp; training</span></li>
+            <li><span>National Seminar and Workshop on Chemical Safety and Laboratory Management</span><span class="status event">Seminar &amp; workshop</span></li>
+          </ul>
         </div>
       </div>
     </div>
