@@ -11,7 +11,24 @@ export const profile = {
   cvFile: 'assets/Danisha-Sultana-CV.pdf',
   photo: { src: 'assets/danisha-sultana.jpg', width: 720, height: 864 },
   siteUrl: 'https://portfoliodanishasultana.vercel.app',
+  // Public profiles, in the order they are shown.
+  links: [
+    { id: 'scholar', url: 'https://scholar.google.com/citations?user=SlG5B0oAAAAJ&hl=en' },
+    { id: 'linkedin', url: 'https://www.linkedin.com/in/danisha-sultana-2587191b9' },
+  ],
 };
+
+// Research interests; `link` is the section that holds the related work.
+export const interests = [
+  { id: 'food', link: '#publications' },
+  { id: 'sediments', link: '#publications' },
+  { id: 'health', link: '#publications' },
+  { id: 'management', link: '#training' },
+];
+
+export const volunteering = [
+  { id: 'bloodbank', org: 'JUST Blood Bank', place: 'Jashore University of Science and Technology' },
+];
 
 // Peer-reviewed articles, newest first. `id` links each entry to its
 // translated labels in the language files.

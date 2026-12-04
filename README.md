@@ -28,7 +28,7 @@ Fields whose names end in `Html` may contain `<strong>` or `<em>`. Everything el
 
 ## Sections
 
-About · Research experience · Journal Publications · Conferences & Presentations · Training & Courses · Skills · Education · Contact
+Research interests · About · Experience (research and volunteer) · Journal Publications · Conferences & Presentations · Training & Courses · Skills · Education · Contact. Light/dark mode toggle in the header.
 
 ## Run locally
 

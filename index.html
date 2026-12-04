@@ -14,6 +14,7 @@
 <meta property="og:url" content="https://portfoliodanishasultana.vercel.app/">
 <meta property="og:image" content="https://portfoliodanishasultana.vercel.app/assets/danisha-sultana.jpg">
 <meta name="theme-color" content="#0b5f55">
+<script>try{var m=localStorage.getItem('theme');if(m==='dark'||m==='light')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -31,8 +32,9 @@
     </a>
     <div class="nav-right">
       <ul class="nav-links" id="nav-links">
+      <li><a href="#interests">Research</a></li>
       <li><a href="#about">About</a></li>
-      <li><a href="#research">Research</a></li>
+      <li><a href="#experience">Experience</a></li>
       <li><a href="#publications">Publications</a></li>
       <li><a href="#conferences">Conferences</a></li>
       <li><a href="#training">Training</a></li>
@@ -40,6 +42,10 @@
       <li><a href="#education">Education</a></li>
       <li><a href="#contact">Contact</a></li>
       </ul>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="Switch between light and dark mode" title="Switch between light and dark mode">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
       <button class="menu-btn" id="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -57,6 +63,11 @@
           <a class="btn btn-ghost" href="assets/Danisha-Sultana-CV.pdf" download="Danisha-Sultana-CV.pdf" id="cv-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg> Download CV</a>
           <a class="btn btn-ghost" href="#contact"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg> Get in touch</a>
         </div>
+        <ul class="profile-links" aria-label="Profiles">
+          <li><a href="https://scholar.google.com/citations?user=SlG5B0oAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+          <li><a href="https://www.linkedin.com/in/danisha-sultana-2587191b9" target="_blank" rel="noopener">LinkedIn <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+          <li><a href="mailto:danishasultana@gmail.com">Email <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a></li>
+        </ul>
         <p class="hero-now"><span class="mono hero-now-label">Currently</span><span>Research assistant on <em>Microplastics Contamination in Wheat Flour and Bakery Products in Bangladesh: Occurrence, Characteristics, and Health Risk Assessment</em></span></p>
         <div class="facts">
           <div><b>3</b><span>Journal articles</span></div>
@@ -71,9 +82,45 @@
     </div>
   </section>
 
+  <section class="block" id="interests" aria-labelledby="interests-title">
+    <div class="wrap sec-grid">
+      <div class="sec-label mono">Research</div>
+      <div class="sec-body">
+        <h2 id="interests-title">Research interests</h2>
+        <p class="sec-intro">I follow microplastics and other contaminants from the environment into food, and ask what they mean for people.</p>
+        <ul class="interests">
+          <li class="interest">
+            <span class="interest-layer mono">Food chain</span>
+            <h3>Microplastics in food</h3>
+            <p>How many microplastics reach poultry feed, wheat flour and bakery products, dairy products and leafy vegetables, and what kinds they are.</p>
+            <a class="link-arrow" href="#publications">Related work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </li>
+          <li class="interest">
+            <span class="interest-layer mono">Rivers &amp; sediments</span>
+            <h3>Microplastics and heavy metals</h3>
+            <p>How microplastics and heavy metals occur together in urban river sediments, and how their ecological risk shifts between wet and dry seasons.</p>
+            <a class="link-arrow" href="#publications">Related work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </li>
+          <li class="interest">
+            <span class="interest-layer mono">People</span>
+            <h3>Exposure and health risk</h3>
+            <p>Turning contamination data into exposure estimates and health risk assessments for the people who eat these foods.</p>
+            <a class="link-arrow" href="#publications">Related work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </li>
+          <li class="interest">
+            <span class="interest-layer mono">Practice</span>
+            <h3>Environmental management</h3>
+            <p>Environmental management systems, occupational health and safety, and safe laboratory practice.</p>
+            <a class="link-arrow" href="#training">Related work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg></a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
   <section class="block" id="about" aria-labelledby="about-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">01</span>About</div>
+      <div class="sec-label mono">About</div>
       <div class="sec-body">
         <h2 id="about-title">Focused on environmental contamination and environmental management</h2>
         <div class="about-grid no-photo">
@@ -97,9 +144,9 @@
     </div>
   </section>
 
-  <section class="block" id="research" aria-labelledby="research-title">
+  <section class="block" id="experience" aria-labelledby="research-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">02</span>Research</div>
+      <div class="sec-label mono">Experience</div>
       <div class="sec-body">
         <h2 id="research-title">Research experience</h2>
         <p class="sec-intro">My research follows microplastics through the Bangladeshi food chain.</p>
@@ -126,13 +173,23 @@
             </div>
           </article>
         </div>
+        <h3 class="sub-title mono">Volunteer experience</h3>
+        <div class="research vol">
+          <article class="study">
+            <div class="study-level" aria-hidden="true">Vol</div>
+            <div>
+              <h3>Volunteer, JUST Blood Bank</h3>
+              <div class="study-meta"><span class="mono">Jashore University of Science and Technology</span></div>
+            </div>
+          </article>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="block" id="publications" aria-labelledby="pubs-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">03</span>Publications</div>
+      <div class="sec-label mono">Publications</div>
       <div class="sec-body">
         <h2 id="pubs-title">Journal Publications</h2>
         <p class="sec-intro">Peer-reviewed articles on microplastics and heavy metals in food and the environment, newest first.</p>
@@ -200,7 +257,7 @@
 
   <section class="block" id="conferences" aria-labelledby="conf-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">04</span>Conferences</div>
+      <div class="sec-label mono">Conferences</div>
       <div class="sec-body">
         <h2 id="conf-title">Conferences &amp; Presentations</h2>
         <p class="sec-intro">National conferences I have taken part in, and moments from presenting my research.</p>
@@ -243,34 +300,38 @@
 
   <section class="block" id="training" aria-labelledby="training-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">05</span>Training</div>
+      <div class="sec-label mono">Training</div>
       <div class="sec-body">
         <h2 id="training-title">Training &amp; Courses</h2>
         <p class="sec-intro">Hands-on instrument training and courses in environmental and safety management.</p>
         <ul class="courses">
           <li class="course">
-            <span class="course-tag mono" aria-hidden="true">GC-MS</span>
-            <h3>Hands-on training on GC-MS (Gas Chromatography and Mass Spectrometry)</h3>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="sr">Held by: </span>Centre for Sophisticated Instrumentation &amp; Research Laboratory (CSIRL), Jashore University of Science and Technology, Jashore-7408</span></p>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr">Duration: </span>2 days</span></p>
+            <div class="course-main">
+              <h3>Hands-on training on GC-MS (Gas Chromatography and Mass Spectrometry)</h3>
+              <p class="course-host"><span class="sr">Held by: </span>Centre for Sophisticated Instrumentation &amp; Research Laboratory (CSIRL), Jashore University of Science and Technology, Jashore-7408</p>
+            </div>
+            <span class="course-days mono"><span class="sr">Duration: </span>2 days</span>
           </li>
           <li class="course">
-            <span class="course-tag mono" aria-hidden="true">FT-IR</span>
-            <h3>Hands-on training on FT-IR (Fourier Transform Infrared Spectroscopy)</h3>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="sr">Held by: </span>Centre for Sophisticated Instrumentation &amp; Research Laboratory (CSIRL), Jashore University of Science and Technology, Jashore-7408</span></p>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr">Duration: </span>2 days</span></p>
+            <div class="course-main">
+              <h3>Hands-on training on FT-IR (Fourier Transform Infrared Spectroscopy)</h3>
+              <p class="course-host"><span class="sr">Held by: </span>Centre for Sophisticated Instrumentation &amp; Research Laboratory (CSIRL), Jashore University of Science and Technology, Jashore-7408</p>
+            </div>
+            <span class="course-days mono"><span class="sr">Duration: </span>2 days</span>
           </li>
           <li class="course">
-            <span class="course-tag mono" aria-hidden="true">EMS</span>
-            <h3>Training in Environmental Management Systems</h3>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="sr">Held by: </span>Department of Environmental Science and Technology, Jashore University of Science and Technology, Jashore-7408</span></p>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr">Duration: </span>1 day</span></p>
+            <div class="course-main">
+              <h3>Training in Environmental Management Systems</h3>
+              <p class="course-host"><span class="sr">Held by: </span>Department of Environmental Science and Technology, Jashore University of Science and Technology, Jashore-7408</p>
+            </div>
+            <span class="course-days mono"><span class="sr">Duration: </span>1 day</span>
           </li>
           <li class="course">
-            <span class="course-tag mono" aria-hidden="true">OHS</span>
-            <h3>Training in Occupational Health, Safety, and Environmental Management Systems</h3>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg><span class="sr">Held by: </span>Department of Environmental Science and Technology, Jashore University of Science and Technology, Jashore-7408</span></p>
-            <p class="course-meta"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span class="sr">Duration: </span>1 day</span></p>
+            <div class="course-main">
+              <h3>Training in Occupational Health, Safety, and Environmental Management Systems</h3>
+              <p class="course-host"><span class="sr">Held by: </span>Department of Environmental Science and Technology, Jashore University of Science and Technology, Jashore-7408</p>
+            </div>
+            <span class="course-days mono"><span class="sr">Duration: </span>1 day</span>
           </li>
         </ul>
       </div>
@@ -279,7 +340,7 @@
 
   <section class="block" id="skills" aria-labelledby="skills-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">06</span>Skills</div>
+      <div class="sec-label mono">Skills</div>
       <div class="sec-body">
         <h2 id="skills-title">Skills</h2>
         <div class="skills">
@@ -302,7 +363,7 @@
 
   <section class="block" id="education" aria-labelledby="edu-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">07</span>Education</div>
+      <div class="sec-label mono">Education</div>
       <div class="sec-body">
         <h2 id="edu-title">Academic credentials</h2>
         <ol class="timeline">
@@ -336,7 +397,7 @@
 
   <section class="block" id="contact" aria-labelledby="contact-title">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">08</span>Contact</div>
+      <div class="sec-label mono">Contact</div>
       <div class="sec-body">
         <h2 id="contact-title">Let’s connect</h2>
         <div class="contact-card">
@@ -350,6 +411,14 @@
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
               <div><span class="label">Email</span><a href="mailto:danishasultana@gmail.com" id="email-val">danishasultana@gmail.com</a></div>
               <button class="copy" type="button" data-copy="danishasultana@gmail.com" id="copy-email">Copy</button>
+            </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              <div><span class="label">Profile</span><a href="https://scholar.google.com/citations?user=SlG5B0oAAAAJ&hl=en" target="_blank" rel="noopener">Google Scholar</a></div>
+            </div>
+            <div class="contact-row">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>
+              <div><span class="label">Profile</span><a href="https://www.linkedin.com/in/danisha-sultana-2587191b9" target="_blank" rel="noopener">LinkedIn</a></div>
             </div>
             <div class="contact-row">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>
@@ -377,7 +446,7 @@
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script>window.SITE_COPY = {"ui":{"menuOpen":"Open menu","menuClose":"Close menu","copy":"Copy","copied":"Copied","copiedToast":"Copied {value}","copySelected":"Selected. Press Ctrl+C or ⌘C to copy.","cvSaved":"CV saved","cvBusy":"A download prompt is already open.","cvError":"The CV could not be downloaded here. Please try again in a browser.","photoViewer":"Photo viewer","closePhoto":"Close photo"}};</script>
+<script>window.SITE_COPY = {"ui":{"menuOpen":"Open menu","menuClose":"Close menu","copy":"Copy","copied":"Copied","copiedToast":"Copied {value}","copySelected":"Selected. Press Ctrl+C or ⌘C to copy.","cvSaved":"CV saved","cvBusy":"A download prompt is already open.","cvError":"The CV could not be downloaded here. Please try again in a browser.","themeToDark":"Switch to dark mode","themeToLight":"Switch to light mode","photoViewer":"Photo viewer","closePhoto":"Close photo"}};</script>
 <script src="assets/js/site.js" defer></script>
 </body>
 </html>

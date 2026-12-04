@@ -2,7 +2,7 @@
 // No markup in this file carries visible copy of its own: every string comes from `t`.
 
 import {
-  profile, publications, research, conferences, training, skills, gallery, education,
+  profile, interests, volunteering, publications, research, conferences, training, skills, gallery, education,
 } from './content/profile.js';
 
 const esc = (s) =>
@@ -22,7 +22,7 @@ const ICON = {
 const sectionOpen = (id, num, label, headingId, heading) => `
   <section class="block" id="${id}" aria-labelledby="${headingId}">
     <div class="wrap sec-grid">
-      <div class="sec-label mono"><span class="num">${num}</span>${esc(label)}</div>
+      <div class="sec-label mono">${esc(label)}</div>
       <div class="sec-body">
         <h2 id="${headingId}">${esc(heading)}</h2>`;
 const sectionClose = `
@@ -48,6 +48,7 @@ function head(t, base) {
 <meta property="og:url" content="${profile.siteUrl}${m.path}">
 <meta property="og:image" content="${profile.siteUrl}/${profile.photo.src}">
 <meta name="theme-color" content="#0b5f55">
+<script>try{var m=localStorage.getItem('theme');if(m==='dark'||m==='light')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
@@ -57,7 +58,7 @@ function head(t, base) {
 
 function header(t) {
   const n = t.nav;
-  const links = ['about', 'research', 'publications', 'conferences', 'training', 'skills', 'education', 'contact']
+  const links = ['interests', 'about', 'experience', 'publications', 'conferences', 'training', 'skills', 'education', 'contact']
     .map((k) => `      <li><a href="#${k}">${esc(n[k])}</a></li>`)
     .join('\n');
   return `
@@ -73,6 +74,10 @@ function header(t) {
       <ul class="nav-links" id="nav-links">
 ${links}
       </ul>
+      <button class="theme-btn" id="theme-btn" type="button" aria-label="${esc(n.themeLabel)}" title="${esc(n.themeLabel)}">
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
       <button class="menu-btn" id="menu-btn" aria-label="${esc(n.menuOpen)}" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -94,6 +99,10 @@ function hero(t, base) {
           <a class="btn btn-ghost" href="${base}${profile.cvFile}" download="${profile.cvFile.split('/').pop()}" id="cv-btn">${ICON.download} ${esc(h.ctaCv)}</a>
           <a class="btn btn-ghost" href="#contact">${ICON.mail} ${esc(h.ctaContact)}</a>
         </div>
+        <ul class="profile-links" aria-label="${esc(h.profilesLabel)}">
+          ${profile.links.map((l) => `<li><a href="${l.url}" target="_blank" rel="noopener">${esc(h.links[l.id])} ${ICON.out}</a></li>`).join('\n          ')}
+          <li><a href="mailto:${profile.email}">${esc(h.links.email)} ${ICON.out}</a></li>
+        </ul>
         <p class="hero-now"><span class="mono hero-now-label">${esc(h.currentLabel)}</span><span>${fill(h.currentHtml, { title: esc(research[0].title) })}</span></p>
         <div class="facts">
           ${facts}
@@ -144,10 +153,45 @@ function researchSection(t) {
           </article>`
     )
     .join('');
-  return `${sectionOpen('research', '02', r.label, 'research-title', r.heading)}
+  const vol = volunteering
+    .map(
+      (v) => `
+          <article class="study">
+            <div class="study-level" aria-hidden="true">${esc(r.volunteerLevel)}</div>
+            <div>
+              <h3>${esc(r.volunteerRole)}, ${esc(v.org)}</h3>
+              <div class="study-meta"><span class="mono">${esc(v.place)}</span></div>
+            </div>
+          </article>`
+    )
+    .join('');
+  return `${sectionOpen('experience', '', r.label, 'research-title', r.heading)}
         <p class="sec-intro">${esc(r.intro)}</p>
         <div class="research">${items}
+        </div>
+        <h3 class="sub-title mono">${esc(r.volunteerHeading)}</h3>
+        <div class="research vol">${vol}
         </div>${sectionClose}`;
+}
+
+function interestsSection(t) {
+  const it = t.interests;
+  const cards = interests
+    .map((k) => {
+      const c = it.items[k.id];
+      return `
+          <li class="interest">
+            <span class="interest-layer mono">${esc(c.layer)}</span>
+            <h3>${esc(c.title)}</h3>
+            <p>${esc(c.text)}</p>
+            <a class="link-arrow" href="${k.link}">${esc(it.related)} ${ICON.out}</a>
+          </li>`;
+    })
+    .join('');
+  return `${sectionOpen('interests', '', it.label, 'interests-title', it.heading)}
+        <p class="sec-intro">${esc(it.intro)}</p>
+        <ul class="interests">${cards}
+        </ul>${sectionClose}`;
 }
 
 function publicationsSection(t) {
@@ -242,10 +286,11 @@ function trainingSection(t) {
     .map(
       (k) => `
           <li class="course">
-            <span class="course-tag mono" aria-hidden="true">${esc(k.short)}</span>
-            <h3>${esc(k.title)}</h3>
-            <p class="course-meta"><span>${ICON.pin}<span class="sr">${esc(tr.hostLabel)}: </span>${esc(k.host)}</span></p>
-            <p class="course-meta"><span>${ICON.clock}<span class="sr">${esc(tr.durationLabel)}: </span>${esc(tr.days[k.days])}</span></p>
+            <div class="course-main">
+              <h3>${esc(k.title)}</h3>
+              <p class="course-host"><span class="sr">${esc(tr.hostLabel)}: </span>${esc(k.host)}</p>
+            </div>
+            <span class="course-days mono"><span class="sr">${esc(tr.durationLabel)}: </span>${esc(tr.days[k.days])}</span>
           </li>`
     )
     .join('');
@@ -309,6 +354,14 @@ function contact(t) {
               <div><span class="label">${esc(c.emailLabel)}</span><a href="mailto:${profile.email}" id="email-val">${esc(profile.email)}</a></div>
               <button class="copy" type="button" data-copy="${profile.email}" id="copy-email">${esc(t.ui.copy)}</button>
             </div>
+            ${profile.links
+              .map(
+                (l) => `<div class="contact-row">
+              ${ICON.out}
+              <div><span class="label">${esc(c.profilesLabel)}</span><a href="${l.url}" target="_blank" rel="noopener">${esc(t.hero.links[l.id])}</a></div>
+            </div>`
+              )
+              .join('\n            ')}
             <div class="contact-row">
               ${ICON.phone}
               <div><span class="label">${esc(c.phoneLabel)}</span><a href="${profile.phoneHref}">${esc(profile.phoneDisplay)}</a></div>
@@ -327,6 +380,7 @@ export function renderPage(t) {
 ${header(t)}
 
 <main id="main">${hero(t, base)}
+${interestsSection(t)}
 ${about(t, base)}
 ${researchSection(t)}
 ${publicationsSection(t)}

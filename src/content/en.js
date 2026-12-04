@@ -20,9 +20,11 @@ export default {
     skip: 'Skip to content',
     brandLabel: 'Danisha Sultana, back to top',
     menuOpen: 'Open menu',
+    themeLabel: 'Switch between light and dark mode',
     mainLabel: 'Main',
+    interests: 'Research',
     about: 'About',
-    research: 'Research',
+    experience: 'Experience',
     publications: 'Publications',
     conferences: 'Conferences',
     training: 'Training',
@@ -39,6 +41,8 @@ export default {
     ctaPublications: 'Read my publications',
     ctaCv: 'Download CV',
     ctaContact: 'Get in touch',
+    profilesLabel: 'Profiles',
+    links: { scholar: 'Google Scholar', linkedin: 'LinkedIn', email: 'Email' },
     currentLabel: 'Currently',
     // {title} is the current research project from profile.js
     currentHtml: 'Research assistant on <em>{title}</em>',
@@ -49,6 +53,35 @@ export default {
     ],
     portraitLabel: 'Portrait of Danisha Sultana',
     portraitAlt: 'Portrait of Danisha Sultana',
+  },
+
+  interests: {
+    label: 'Research',
+    heading: 'Research interests',
+    intro: 'I follow microplastics and other contaminants from the environment into food, and ask what they mean for people.',
+    related: 'Related work',
+    items: {
+      food: {
+        layer: 'Food chain',
+        title: 'Microplastics in food',
+        text: 'How many microplastics reach poultry feed, wheat flour and bakery products, dairy products and leafy vegetables, and what kinds they are.',
+      },
+      sediments: {
+        layer: 'Rivers & sediments',
+        title: 'Microplastics and heavy metals',
+        text: 'How microplastics and heavy metals occur together in urban river sediments, and how their ecological risk shifts between wet and dry seasons.',
+      },
+      health: {
+        layer: 'People',
+        title: 'Exposure and health risk',
+        text: 'Turning contamination data into exposure estimates and health risk assessments for the people who eat these foods.',
+      },
+      management: {
+        layer: 'Practice',
+        title: 'Environmental management',
+        text: 'Environmental management systems, occupational health and safety, and safe laboratory practice.',
+      },
+    },
   },
 
   about: {
@@ -71,7 +104,7 @@ export default {
   },
 
   research: {
-    label: 'Research',
+    label: 'Experience',
     heading: 'Research experience',
     intro: 'My research follows microplastics through the Bangladeshi food chain.',
     status: { ongoing: 'Ongoing', completed: 'Completed' },
@@ -80,6 +113,9 @@ export default {
       bsc: 'B.Sc research · Department of Environmental Science and Technology, JUST',
     },
     // {title} and {authors} are filled from profile.js
+    volunteerHeading: 'Volunteer experience',
+    volunteerLevel: 'Vol',
+    volunteerRole: 'Volunteer',
     posterNoteHtml: 'Presented as the poster <em>“{title}”</em> ({authors}); I am the corresponding author.',
   },
 
@@ -179,6 +215,7 @@ export default {
     ],
     emailLabel: 'Email',
     phoneLabel: 'Phone',
+    profilesLabel: 'Profile',
   },
 
   footer: {
@@ -197,6 +234,8 @@ export default {
     cvSaved: 'CV saved',
     cvBusy: 'A download prompt is already open.',
     cvError: 'The CV could not be downloaded here. Please try again in a browser.',
+    themeToDark: 'Switch to dark mode',
+    themeToLight: 'Switch to light mode',
     photoViewer: 'Photo viewer',
     closePhoto: 'Close photo',
   },
