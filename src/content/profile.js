@@ -39,6 +39,7 @@ export const publications = [
   {
     id: 'enceco2026',
     featured: false,
+    topics: ['sediments', 'metals'],
     title:
       'Co-occurrence and wet–dry season contrasts in microplastic and heavy metal ecological risk in urban river sediments of Dhaka, Bangladesh',
     authors: [
@@ -56,6 +57,7 @@ export const publications = [
   {
     id: 'crfs2026',
     featured: false,
+    topics: ['food', 'health'],
     title:
       'Microplastic contamination in commercial and traditional dairy products: occurrence, characteristics, and potential risk',
     authors: [
@@ -73,6 +75,7 @@ export const publications = [
   {
     id: 'jhm2026',
     featured: false,
+    topics: ['food', 'health'],
     title:
       'Tracing surface-adhered and internalized microplastics in leafy vegetables across urban and rural agroecosystems: Occurrence, characteristics, pollution indices, and exposure assessment',
     authors: [

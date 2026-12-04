@@ -136,6 +136,10 @@ export default {
       crfs2026: '2026 (online 28 January 2026)',
       enceco2026: '2026 (online 13 September 2026)',
     },
+    filterLabel: 'Filter publications by topic',
+    filters: { all: 'All', food: 'Food', sediments: 'Rivers & sediments', metals: 'Heavy metals', health: 'Health risk' },
+    // {n} and {total} are counts
+    countText: 'Showing {n} of {total} articles',
     view: 'View Publication',
     publisherPage: 'ScienceDirect page',
   },

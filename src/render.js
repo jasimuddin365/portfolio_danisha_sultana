@@ -81,6 +81,7 @@ function header(t) {
     .map((k) => `      <li><a href="#${k}">${esc(n[k])}</a></li>`)
     .join('\n');
   return `
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">${esc(n.skip)}</a>
 
 <header class="site-header" id="top">
@@ -105,7 +106,7 @@ ${links}
 
 function hero(t, base) {
   const h = t.hero;
-  const facts = h.facts.map((f) => `<div><b>${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('\n          ');
+  const facts = h.facts.map((f) => `<div><b data-count="${esc(f.value)}">${esc(f.value)}</b><span>${esc(f.label)}</span></div>`).join('\n          ');
   return `
   <section class="hero" id="home" aria-labelledby="hero-title">
     <div class="wrap hero-grid">
@@ -239,7 +240,7 @@ function publicationsSection(t) {
               <a class="link-arrow" href="${pub.publisherUrl}" target="_blank" rel="noopener">${esc(p.publisherPage)} ${ICON.out}</a>`
         : '';
       return `
-          <article class="pub${pub.featured ? ' featured' : ''}">
+          <article class="pub${pub.featured ? ' featured' : ''}" data-topics="${(pub.topics || []).join(' ')}">
             <div class="pub-head">
               <span class="status published">${esc(p.published)}</span>
               <span class="pub-type mono">${esc(type)}</span>
@@ -256,6 +257,13 @@ function publicationsSection(t) {
     .join('\n');
   return `${sectionOpen('publications', '03', p.label, 'pubs-title', p.heading)}
         <p class="sec-intro">${esc(p.intro)}</p>
+        <div class="pub-filters" role="group" aria-label="${esc(p.filterLabel)}">
+          ${Object.entries(p.filters)
+            .filter(([k]) => k === 'all' || publications.some((x) => (x.topics || []).includes(k)))
+            .map(([k, v]) => `<button type="button" class="pf" data-filter="${k}" aria-pressed="${k === 'all'}">${esc(v)}</button>`)
+            .join('\n          ')}
+        </div>
+        <p class="pub-count mono" id="pub-count" aria-live="polite" data-tpl="${esc(p.countText)}">${esc(fill(p.countText, { n: publications.length, total: publications.length }))}</p>
         <div class="pubs">${cards}
         </div>${sectionClose}`;
 }

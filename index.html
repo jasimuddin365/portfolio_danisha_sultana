@@ -19,10 +19,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,650;12..96,750&family=Source+Sans+3:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="assets/css/site.css?v=cad9bc0d43">
+<link rel="stylesheet" href="assets/css/site.css?v=087ef15590">
 </head>
 <body>
 
+<div class="progress" id="progress" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="site-header" id="top">
@@ -71,9 +72,9 @@
         </ul>
         <p class="hero-now"><span class="mono hero-now-label">Currently</span><span>Research Assistant on “<em>Microplastics on the Hands of Informal Plastic Recycling Workers in Jashore, Bangladesh: Exposure Assessment, Worker Awareness and Implications for a Safe Circular Economy</em>”</span></p>
         <div class="facts">
-          <div><b>3</b><span>Journal articles</span></div>
-          <div><b>2</b><span>National conferences</span></div>
-          <div><b>4</b><span>Trainings completed</span></div>
+          <div><b data-count="3">3</b><span>Journal articles</span></div>
+          <div><b data-count="2">2</b><span>National conferences</span></div>
+          <div><b data-count="4">4</b><span>Trainings completed</span></div>
         </div>
       </div>
 
@@ -194,8 +195,16 @@
       <div class="sec-body">
         <h2 id="pubs-title">Journal Publications</h2>
         <p class="sec-intro">Peer-reviewed articles on microplastics and heavy metals in food and the environment, newest first.</p>
+        <div class="pub-filters" role="group" aria-label="Filter publications by topic">
+          <button type="button" class="pf" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="pf" data-filter="food" aria-pressed="false">Food</button>
+          <button type="button" class="pf" data-filter="sediments" aria-pressed="false">Rivers &amp; sediments</button>
+          <button type="button" class="pf" data-filter="metals" aria-pressed="false">Heavy metals</button>
+          <button type="button" class="pf" data-filter="health" aria-pressed="false">Health risk</button>
+        </div>
+        <p class="pub-count mono" id="pub-count" aria-live="polite" data-tpl="Showing {n} of {total} articles">Showing 3 of 3 articles</p>
         <div class="pubs">
-          <article class="pub">
+          <article class="pub" data-topics="sediments metals">
             <div class="pub-head">
               <span class="status published">Published</span>
               <span class="pub-type mono">Journal article · Co-author · Open access</span>
@@ -214,7 +223,7 @@
             </div>
           </article>
 
-          <article class="pub">
+          <article class="pub" data-topics="food health">
             <div class="pub-head">
               <span class="status published">Published</span>
               <span class="pub-type mono">Journal article · Co-author · Open access</span>
@@ -233,7 +242,7 @@
             </div>
           </article>
 
-          <article class="pub">
+          <article class="pub" data-topics="food health">
             <div class="pub-head">
               <span class="status published">Published</span>
               <span class="pub-type mono">Journal article · Co-author</span>
@@ -448,6 +457,6 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>window.SITE_COPY = {"ui":{"menuOpen":"Open menu","menuClose":"Close menu","copy":"Copy","copied":"Copied","copiedToast":"Copied {value}","copySelected":"Selected. Press Ctrl+C or ⌘C to copy.","cvSaved":"CV saved","cvBusy":"A download prompt is already open.","cvError":"The CV could not be downloaded here. Please try again in a browser.","themeToDark":"Switch to dark mode","themeToLight":"Switch to light mode","photoViewer":"Photo viewer","closePhoto":"Close photo"}};</script>
-<script src="assets/js/site.js?v=39865cb125" defer></script>
+<script src="assets/js/site.js?v=e309fb9849" defer></script>
 </body>
 </html>

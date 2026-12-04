@@ -358,7 +358,29 @@ footer { padding-block: 32px 40px; border-top: 1px solid var(--line); color: var
 }
 .theme-fade, .theme-fade *, .theme-fade *::before { transition: background-color .35s ease, color .35s ease, border-color .35s ease !important; }
 
+/* Reading progress */
+.progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 70; background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--focus))); transform-origin: 0 50%; transform: scaleX(0); pointer-events: none; }
+
+/* Publication filters */
+.pub-filters { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+.pf { font: inherit; font-weight: 600; font-size: 0.92rem; padding: 7px 15px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--muted); cursor: pointer; transition: color .2s, background-color .2s, border-color .2s, transform .2s; }
+.pf:hover { color: var(--ink); border-color: var(--accent); transform: translateY(-1px); }
+.pf[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.pub-count { margin-top: 12px; color: var(--muted); }
+.pub-count + .pubs { margin-top: 14px; }
+@keyframes pubIn { from { opacity: 0; transform: translateY(10px) scale(.99); } to { opacity: 1; transform: none; } }
+.pub-in { animation: pubIn .4s cubic-bezier(.2,.7,.2,1); }
+
+/* Cards rise one after another as a section comes into view */
+.js-reveal section.block :is(.pub, .interest, .study, .conf, .course, .tl-item, .skill-group, .shot) { opacity: 0; transform: translateY(14px); transition: opacity .6s cubic-bezier(.2,.7,.2,1), transform .6s cubic-bezier(.2,.7,.2,1), border-color .25s, box-shadow .25s, background-color .25s; }
+.js-reveal section.block.seen :is(.pub, .interest, .study, .conf, .course, .tl-item, .skill-group, .shot) { opacity: 1; transform: none; }
+.js-reveal section.block.seen :is(.pub, .interest, .study, .conf, .course, .tl-item, .skill-group, .shot):nth-child(2) { transition-delay: .08s, .08s, 0s, 0s, 0s; }
+.js-reveal section.block.seen :is(.pub, .interest, .study, .conf, .course, .tl-item, .skill-group, .shot):nth-child(3) { transition-delay: .16s, .16s, 0s, 0s, 0s; }
+.js-reveal section.block.seen :is(.pub, .interest, .study, .conf, .course, .tl-item, .skill-group, .shot):nth-child(n+4) { transition-delay: .24s, .24s, 0s, 0s, 0s; }
+.js-reveal section.block.seen :is(.interest, .study, .conf, .course):hover { transform: translateY(-3px); transition-delay: 0s; }
+
 @media (prefers-reduced-motion: reduce) {
+  .js-reveal section.block :is(.pub, .interest, .study, .conf, .course, .tl-item, .skill-group, .shot) { opacity: 1; transform: none; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
   .js-reveal section.block .sec-body { opacity: 1; transform: none; }

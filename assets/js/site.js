@@ -57,6 +57,40 @@
     document.documentElement.classList.add('js-reveal');
   }
 
+  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Reading progress bar */
+  var bar = document.getElementById('progress');
+  function onProgress() {
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? Math.min(1, window.scrollY / max) : 0) + ')';
+  }
+  window.addEventListener('scroll', onProgress, { passive: true }); window.addEventListener('resize', onProgress); onProgress();
+
+  /* Hero counters count up once */
+  if (!calm) document.querySelectorAll('[data-count]').forEach(function (el) {
+    var end = parseInt(el.getAttribute('data-count'), 10); if (!(end > 0)) return;
+    var t0 = null; el.textContent = '0';
+    function step(ts) { if (!t0) t0 = ts; var k = Math.min(1, (ts - t0) / 1100); el.textContent = String(Math.round(end * (1 - Math.pow(1 - k, 3)))); if (k < 1) requestAnimationFrame(step); }
+    setTimeout(function () { requestAnimationFrame(step); }, 350);
+  });
+
+  /* Publication topic filters */
+  var pfs = document.querySelectorAll('.pf'), pubs = document.querySelectorAll('.pub[data-topics]'), countEl = document.getElementById('pub-count');
+  pfs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      var f = b.getAttribute('data-filter'), n = 0;
+      pfs.forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+      pubs.forEach(function (p) {
+        var show = f === 'all' || (' ' + p.getAttribute('data-topics') + ' ').indexOf(' ' + f + ' ') > -1;
+        if (show) n++;
+        if (show && p.hidden) { p.hidden = false; p.classList.add('pub-in'); setTimeout(function () { p.classList.remove('pub-in'); }, 450); }
+        else if (!show) p.hidden = true;
+      });
+      countEl.textContent = countEl.getAttribute('data-tpl').replace('{n}', n).replace('{total}', pubs.length);
+    });
+  });
+
   /* Copy buttons */
   document.querySelectorAll('.copy').forEach(function (b) {
     b.addEventListener('click', function () {
