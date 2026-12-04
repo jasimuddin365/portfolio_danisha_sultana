@@ -1,0 +1,95 @@
+// Facts that are the same in every language: names, titles of published
+// work, journals, identifiers, contact details and image files.
+// Wording that visitors read as prose lives in en.js / da.js.
+
+export const profile = {
+  name: 'Danisha Sultana',
+  initials: 'DS',
+  email: 'danishasultana@gmail.com',
+  phoneDisplay: '+880 1304-141204',
+  phoneHref: 'tel:+8801304141204',
+  cvFile: 'assets/Danisha-Sultana-CV.pdf',
+  photo: { src: 'assets/danisha-sultana.jpg', width: 720, height: 864 },
+  siteUrl: 'https://portfoliodanishasultana.vercel.app',
+};
+
+// Peer-reviewed articles, newest volume first. `id` links each entry to its
+// translated labels in the language files.
+export const publications = [
+  {
+    id: 'jhm2026',
+    featured: true,
+    title:
+      'Tracing surface-adhered and internalized microplastics in leafy vegetables across urban and rural agroecosystems: Occurrence, characteristics, pollution indices, and exposure assessment',
+    authors: [
+      'Ismail M. Rahman', 'Gopal Chandra Ghosh', 'Sadia Sultana Mitu', 'Mahfuz Ahmmed',
+      'Md Hasibuzzaman', 'Danisha Sultana', 'Jarin Tasnim Asha', 'Sojib Islam',
+      'Md. Tauhiduzzaman', 'Tapos Kumar Chakraborty', 'Samina Zaman', 'Seiya Hanamoto',
+      'Yongkui Yang', 'Marfiah Ab Wahid',
+    ],
+    journal: 'Journal of Hazardous Materials (Elsevier)',
+    volume: '501',
+    article: '140785',
+    doi: '10.1016/j.jhazmat.2025.140785',
+    publisherUrl: 'https://www.sciencedirect.com/science/article/abs/pii/S0304389425037057',
+    openAccess: false,
+  },
+  {
+    id: 'crfs2026',
+    featured: false,
+    title:
+      'Microplastic contamination in commercial and traditional dairy products: occurrence, characteristics, and potential risk',
+    authors: [
+      'Sadia Sultana Mitu', 'Gopal Chandra Ghosh', 'Tapos Kumar Chakraborty', 'Samina Zaman',
+      'Seiya Hanamoto', 'Yongkui Yang', 'Marfiah Ab Wahid', 'Ismail M. Rahman',
+      'Md Hasibuzzaman', 'Jarin Tasnim Asha', 'Sojib Islam', 'Danisha Sultana', 'Mahfuz Ahmmed',
+    ],
+    journal: 'Current Research in Food Science (Elsevier)',
+    volume: '12',
+    article: '101330',
+    doi: '10.1016/j.crfs.2026.101330',
+    publisherUrl: 'https://www.sciencedirect.com/science/article/pii/S2665927126000304',
+    openAccess: true,
+  },
+];
+
+// Thesis titles are kept in the language they were written in.
+export const research = [
+  {
+    id: 'msc',
+    level: 'M.Sc',
+    title:
+      'Microplastics Contamination in Wheat Flour and Bakery Products in Bangladesh: Occurrence, Characteristics, and Health Risk Assessment',
+    statusClass: 'ongoing',
+  },
+  {
+    id: 'bsc',
+    level: 'B.Sc',
+    title: 'Assessing Microplastics Contamination in Commercial Poultry Feed: A Study from Bangladesh',
+    statusClass: 'submitted',
+    poster: {
+      title: 'Contaminated Feed, Contaminated Food: Microplastics Detected in Poultry Feed Across Bangladesh',
+      authors: 'Danisha Sultana, Tapos Kumar Chakraborty and Gopal Chandra Ghosh',
+    },
+  },
+];
+
+// Seminar names are proper names and stay as written on the CV.
+export const seminars = [
+  { id: 'challenges', title: 'National Seminar and Training on Challenges in Environmental Science and Technology', kind: 'training' },
+  { id: 'chemsafety', title: 'National Seminar and Workshop on Chemical Safety and Laboratory Management', kind: 'workshop' },
+];
+
+export const gallery = [
+  { id: 'talk', src: 'assets/gallery/thesis-presentation.jpg', width: 1600, height: 1205 },
+  { id: 'poster', src: 'assets/gallery/poster-crop.jpg', width: 470, height: 940 },
+  { id: 'mural', src: 'assets/gallery/mural-crop.jpg', width: 444, height: 950 },
+];
+
+// Institutions keep their official English names.
+export const education = [
+  { id: 'msc', institution: 'Jashore University of Science and Technology', current: true },
+  { id: 'bsc', institution: 'Jashore University of Science and Technology', score: { value: '3.54', max: '4.00' } },
+  { id: 'hsc', institution: 'Sammilani Mohila Degree College, Jhikargacha, Jashore', score: { value: '4.75', max: '5.00' } },
+  { id: 'ssc', institution: 'Jhikargacha Pilot Girls High School, Jhikargacha, Jashore', score: { value: '5.00', max: '5.00' } },
+];

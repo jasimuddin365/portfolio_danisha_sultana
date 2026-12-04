@@ -1,0 +1,11 @@
+{
+  "name": "danisha-sultana-portfolio",
+  "private": true,
+  "type": "module",
+  "description": "Static bilingual portfolio of Danisha Sultana. All copy lives in src/content.",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "check": "node scripts/check-copy.js"
+  },
+  "engines": { "node": ">=18" }
+}
