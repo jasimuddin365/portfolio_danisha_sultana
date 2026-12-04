@@ -46,4 +46,4 @@ Then open http://localhost:8000.
 
 ## Content sources
 
-All content comes from Danisha Sultana's CV. Both journal articles were checked against their Elsevier records (DOIs [10.1016/j.jhazmat.2025.140785](https://doi.org/10.1016/j.jhazmat.2025.140785) and [10.1016/j.crfs.2026.101330](https://doi.org/10.1016/j.crfs.2026.101330)). The two national seminars have no online publication record, so the site doesn't link them.
+All content comes from Danisha Sultana's CV. All three journal articles were checked against their Elsevier records (DOIs [10.1016/j.enceco.2026.09.002](https://doi.org/10.1016/j.enceco.2026.09.002), [10.1016/j.crfs.2026.101330](https://doi.org/10.1016/j.crfs.2026.101330) and [10.1016/j.jhazmat.2025.140785](https://doi.org/10.1016/j.jhazmat.2025.140785)). The two national seminars have no online publication record, so the site doesn't link them.

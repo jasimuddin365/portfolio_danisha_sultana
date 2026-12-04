@@ -162,7 +162,7 @@ function publicationsSection(t) {
       const rows = [
         pub.journal && `<dt>${esc(p.fields.journal)}</dt><dd class="pub-venue" lang="en">${esc(pub.journal)}</dd>`,
         !pub.journal && pub.publisher && `<dt>${esc(p.fields.publisher)}</dt><dd lang="en">${esc(pub.publisher)}</dd>`,
-        pub.volume && `<dt>${esc(p.fields.volume)}</dt><dd>${esc(fill(p.volumeText, { volume: pub.volume, article: pub.article }))}</dd>`,
+        pub.volume && `<dt>${esc(p.fields.volume)}</dt><dd>${esc(fill(pub.pages ? p.pagesText : p.volumeText, { volume: pub.volume, article: pub.article, pages: pub.pages }))}</dd>`,
         p.year[pub.id] && `<dt>${esc(p.fields.year)}</dt><dd>${esc(p.year[pub.id])}</dd>`,
         pub.doi && `<dt>${esc(p.fields.doi)}</dt><dd><a href="${doiUrl}" target="_blank" rel="noopener" class="mono">${esc(pub.doi)}</a></dd>`,
       ].filter(Boolean);

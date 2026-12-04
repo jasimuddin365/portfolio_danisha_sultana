@@ -40,7 +40,7 @@ export default {
     facts: [
       { value: 'B.Sc', label: 'CGPA 3.54 / 4.00' },
       { value: 'M.Sc', label: 'In progress' },
-      { value: '3 journal articles', label: 'Co-author' },
+      { value: '3 journal articles', label: 'Elsevier, 2025–26' },
     ],
     portraitLabel: 'Portrait of Danisha Sultana',
     portraitAlt: 'Portrait of Danisha Sultana',
@@ -81,9 +81,11 @@ export default {
     fields: { journal: 'Journal', publisher: 'Published on', volume: 'Volume', year: 'Year', doi: 'DOI' },
     // {volume} and {article} are filled from profile.js
     volumeText: '{volume}, Article {article}',
+    pagesText: '{volume}, pp. {pages}',
     year: {
       jhm2026: '2026 (issue of 1 January 2026; online December 2025)',
       crfs2026: '2026 (online 28 January 2026)',
+      enceco2026: '2026 (online 13 September 2026)',
     },
     view: 'View Publication',
     publisherPage: 'ScienceDirect page',

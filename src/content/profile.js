@@ -13,26 +13,25 @@ export const profile = {
   siteUrl: 'https://portfoliodanishasultana.vercel.app',
 };
 
-// Peer-reviewed articles, newest volume first. `id` links each entry to its
+// Peer-reviewed articles, newest first. `id` links each entry to its
 // translated labels in the language files.
 export const publications = [
   {
-    id: 'jhm2026',
-    featured: true,
+    id: 'enceco2026',
+    featured: false,
     title:
-      'Tracing surface-adhered and internalized microplastics in leafy vegetables across urban and rural agroecosystems: Occurrence, characteristics, pollution indices, and exposure assessment',
+      'Co-occurrence and wet–dry season contrasts in microplastic and heavy metal ecological risk in urban river sediments of Dhaka, Bangladesh',
     authors: [
-      'Ismail M. Rahman', 'Gopal Chandra Ghosh', 'Sadia Sultana Mitu', 'Mahfuz Ahmmed',
-      'Md Hasibuzzaman', 'Danisha Sultana', 'Jarin Tasnim Asha', 'Sojib Islam',
-      'Md. Tauhiduzzaman', 'Tapos Kumar Chakraborty', 'Samina Zaman', 'Seiya Hanamoto',
-      'Yongkui Yang', 'Marfiah Ab Wahid',
+      'Md Hasibuzzaman', 'Mahfuz Ahmmed', 'Ismail M Rahman', 'Sojib Islam', 'Md. Rajoun Ahmed',
+      'Sadia Sultana Mitu', 'Jarin Tasnim Asha', 'Danisha Sultana', 'Md Tauhiduzzaman',
+      'Tapos Kumar Chakraborty', 'Gopal Chandra Ghosh',
     ],
-    journal: 'Journal of Hazardous Materials (Elsevier)',
-    volume: '501',
-    article: '140785',
-    doi: '10.1016/j.jhazmat.2025.140785',
-    publisherUrl: 'https://www.sciencedirect.com/science/article/abs/pii/S0304389425037057',
-    openAccess: false,
+    journal: 'Environmental Chemistry and Ecotoxicology (Elsevier)',
+    volume: '8',
+    pages: '2834–2849',
+    doi: '10.1016/j.enceco.2026.09.002',
+    publisherUrl: 'https://www.sciencedirect.com/science/article/pii/S2590182626001578',
+    openAccess: true,
   },
   {
     id: 'crfs2026',
@@ -52,14 +51,22 @@ export const publications = [
     openAccess: true,
   },
   {
-    // Added from the link the owner supplied. Authors, journal, volume and DOI
-    // still need confirming from the article page before they are shown.
-    id: 'dhaka-sediments',
+    id: 'jhm2026',
     featured: false,
     title:
-      'Co-occurrence and wet–dry season contrasts in microplastic and heavy metal ecological risk in urban river sediments of Dhaka, Bangladesh',
-    url: 'https://share.google/VKYMTKhUcsnmG19BE',
-    publisher: 'ScienceDirect (Elsevier)',
+      'Tracing surface-adhered and internalized microplastics in leafy vegetables across urban and rural agroecosystems: Occurrence, characteristics, pollution indices, and exposure assessment',
+    authors: [
+      'Ismail M. Rahman', 'Gopal Chandra Ghosh', 'Sadia Sultana Mitu', 'Mahfuz Ahmmed',
+      'Md Hasibuzzaman', 'Danisha Sultana', 'Jarin Tasnim Asha', 'Sojib Islam',
+      'Md. Tauhiduzzaman', 'Tapos Kumar Chakraborty', 'Samina Zaman', 'Seiya Hanamoto',
+      'Yongkui Yang', 'Marfiah Ab Wahid',
+    ],
+    journal: 'Journal of Hazardous Materials (Elsevier)',
+    volume: '501',
+    article: '140785',
+    doi: '10.1016/j.jhazmat.2025.140785',
+    publisherUrl: 'https://www.sciencedirect.com/science/article/abs/pii/S0304389425037057',
+    openAccess: false,
   },
 ];
 
