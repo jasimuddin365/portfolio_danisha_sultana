@@ -1,5 +1,5 @@
 // Builds index.html (English) and da/index.html (Danish) from src/content.
-// Run after editing any copy: `npm run build`, then commit the output.
+// Run after editing any copy: `npm run render`, then commit the output.
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';

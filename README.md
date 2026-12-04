@@ -23,8 +23,8 @@ vercel.json              Vercel settings (clean URLs, caching headers)
 ## Editing text
 
 1. Change the string in `src/content/en.js` and the same key in `src/content/da.js`. Facts that don't change between languages go in `src/content/profile.js`.
-2. Run `npm run check` and then `npm run build` (Node 18 or newer).
-3. Commit the changed `src/` files together with the rebuilt `index.html` and `da/index.html`, and push. Vercel and GitHub Pages serve the committed files, so there's no build step on the host.
+2. Run `npm run check-copy` and then `npm run render` (Node 18 or newer).
+3. Commit the changed `src/` files together with the rebuilt `index.html` and `da/index.html`, and push. Vercel and GitHub Pages serve the committed files, so there's no build step on the host. (The script is deliberately not called `build`: Vercel would then run it and look for a `public/` folder.)
 
 Fields whose names end in `Html` may contain `<strong>` or `<em>`. Everything else is escaped as plain text.
 
