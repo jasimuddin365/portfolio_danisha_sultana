@@ -74,14 +74,16 @@ export const publications = [
 export const research = [
   {
     id: 'msc',
-    level: 'M.Sc',
+    level: 'RA',
     title:
       'Microplastics Contamination in Wheat Flour and Bakery Products in Bangladesh: Occurrence, Characteristics, and Health Risk Assessment',
+    role: 'ra',
     statusClass: 'ongoing',
   },
   {
     id: 'bsc',
     level: 'B.Sc',
+    role: 'bsc',
     title: 'Assessing Microplastics Contamination in Commercial Poultry Feed: A Study from Bangladesh',
     poster: {
       title: 'Contaminated Feed, Contaminated Food: Microplastics Detected in Poultry Feed Across Bangladesh',
@@ -90,17 +92,44 @@ export const research = [
   },
 ];
 
-// Seminar names are proper names and stay as written on the CV.
-export const seminars = [
-  { id: 'challenges', title: 'National Seminar and Training on Challenges in Environmental Science and Technology', kind: 'training' },
-  { id: 'chemsafety', title: 'National Seminar and Workshop on Chemical Safety and Laboratory Management', kind: 'workshop' },
+// Conference names are proper names, as printed on the CV and the poster.
+export const conferences = [
+  {
+    id: 'challenges',
+    title: '1st National Conference on Challenges in Environmental Science and Technology',
+    host: 'Department of Environmental Science and Technology, Jashore University of Science and Technology',
+    kind: 'poster',
+    poster: {
+      code: 'P-11',
+      title: 'Assessing Microplastics in Commercial Poultry Feeds: A Study of Bangladesh',
+      authors: 'Danisha Sultana*, Tapos Kumar Chakraborty and Gopal Chandra Ghosh',
+    },
+  },
+  { id: 'chemsafety', title: 'National Seminar and Workshop on Chemical Safety and Laboratory Management', kind: 'participant' },
 ];
 
+const CSIRL = 'Centre for Sophisticated Instrumentation & Research Laboratory (CSIRL), Jashore University of Science and Technology, Jashore-7408';
+const EST = 'Department of Environmental Science and Technology, Jashore University of Science and Technology, Jashore-7408';
+export const training = [
+  { id: 'gcms', title: 'Hands-on training on GC-MS (Gas Chromatography and Mass Spectrometry)', short: 'GC-MS', host: CSIRL, days: 2 },
+  { id: 'ftir', title: 'Hands-on training on FT-IR (Fourier Transform Infrared Spectroscopy)', short: 'FT-IR', host: CSIRL, days: 2 },
+  { id: 'ems', title: 'Training in Environmental Management Systems', short: 'EMS', host: EST, days: 1 },
+  { id: 'ohs', title: 'Training in Occupational Health, Safety, and Environmental Management Systems', short: 'OHS', host: EST, days: 1 },
+];
+
+export const skills = [
+  { id: 'analysis', items: ['ArcGIS', 'OriginPro', 'SPSS'] },
+  { id: 'office', items: ['MS Word', 'MS Excel', 'PowerPoint', 'Photoshop'] },
+  { id: 'lab', items: ['GC-MS', 'FT-IR'] },
+];
+
+// Conference and presentation photos (shown in Conferences) and the About photo.
 export const gallery = [
+  { id: 'conference', src: 'assets/gallery/conference-poster-p11.jpg', width: 960, height: 1280 },
   { id: 'talk', src: 'assets/gallery/thesis-presentation.jpg', width: 1600, height: 1205 },
   { id: 'poster', src: 'assets/gallery/poster-crop.jpg', width: 470, height: 940 },
-  { id: 'mural', src: 'assets/gallery/mural-crop.jpg', width: 444, height: 950 },
 ];
+export const aboutPhoto = { src: 'assets/gallery/mural-crop.jpg', width: 444, height: 950 };
 
 // Institutions keep their official English names.
 export const education = [

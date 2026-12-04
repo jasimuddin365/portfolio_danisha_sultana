@@ -1,5 +1,5 @@
 // All visible copy on the site: SEO metadata, navigation, every section, buttons,
-// captions, footer and the messages the page script shows.
+// captions, footer and the messages the page script shows. Written in the first person.
 // Fields ending in `Html` may contain <strong>/<em>; everything else is plain text.
 // Shared facts (names, paper titles, DOIs, contact details) live in profile.js.
 
@@ -10,10 +10,10 @@ export default {
     path: '/',
     title: 'Danisha Sultana',
     description:
-      'Danisha Sultana is an Environmental Science and Technology researcher at Jashore University of Science and Technology, Bangladesh, studying microplastic contamination in food and agriculture.',
+      'Danisha Sultana, research assistant in Environmental Science and Technology at Jashore University of Science and Technology, Bangladesh, working on microplastic contamination in the environment and food.',
     ogTitle: 'Danisha Sultana · Environmental Science Researcher',
     ogDescription:
-      'M.Sc researcher in Environmental Science and Technology at JUST, Bangladesh, working on microplastics in food and agroecosystems.',
+      'Research assistant in Environmental Science and Technology at JUST, Bangladesh, working on microplastics, environmental contamination and environmental management.',
   },
 
   nav: {
@@ -24,23 +24,28 @@ export default {
     about: 'About',
     research: 'Research',
     publications: 'Publications',
-    activities: 'Activities',
+    conferences: 'Conferences',
+    training: 'Training',
+    skills: 'Skills',
     education: 'Education',
     contact: 'Contact',
   },
 
   hero: {
-    eyebrow: 'Environmental Science & Technology · JUST, Bangladesh',
-    tagline: 'Tracing microplastics from farm to food',
+    eyebrow: 'Research Assistant · Environmental Science & Technology · JUST',
+    tagline: 'Tracing microplastics through the environment',
     ledeHtml:
-      'M.Sc researcher at <strong>Jashore University of Science and Technology</strong>, studying how microplastics contaminate the food chain in Bangladesh, from poultry feed and leafy vegetables to wheat flour and bakery products.',
-    ctaPublications: 'View publications',
+      'I study how microplastics contaminate the environment and the food chain in Bangladesh, from river sediments, poultry feed and leafy vegetables to dairy products, wheat flour and bakery products, at <strong>Jashore University of Science and Technology</strong>.',
+    ctaPublications: 'Read my publications',
     ctaCv: 'Download CV',
     ctaContact: 'Get in touch',
+    currentLabel: 'Currently',
+    // {title} is the current research project from profile.js
+    currentHtml: 'Research assistant on <em>{title}</em>',
     facts: [
-      { value: 'B.Sc', label: 'CGPA 3.54 / 4.00' },
-      { value: 'M.Sc', label: 'In progress' },
-      { value: '3 journal articles', label: 'Elsevier, 2025–26' },
+      { value: '3', label: 'Journal articles' },
+      { value: '2', label: 'National conferences' },
+      { value: '4', label: 'Trainings completed' },
     ],
     portraitLabel: 'Portrait of Danisha Sultana',
     portraitAlt: 'Portrait of Danisha Sultana',
@@ -48,37 +53,48 @@ export default {
 
   about: {
     label: 'About',
-    heading: 'An environmental scientist focused on food safety',
+    heading: 'Focused on environmental contamination and environmental management',
     paragraphs: [
-      'Danisha Sultana is a highly motivated Environmental Science graduate who holds a Bachelor of Science degree from Jashore University of Science and Technology (JUST).',
-      'She is currently pursuing her M.Sc in Environmental Science and Technology at JUST. Her research looks at microplastic contamination in the food supply: how much is present, what it is made of, and what it means for human health.',
-      'She aims to secure a master’s fellowship in a relevant discipline, so she can strengthen her research expertise and contribute to impactful scientific research.',
+      'I am a highly motivated Environmental Science graduate with a Bachelor of Science degree from Jashore University of Science and Technology (JUST). My work centres on environmental contamination and environmental management.',
+      'I am currently working as a research assistant in Environmental Science and Technology at JUST. My research looks at microplastic contamination in the environment: how much is present, what it is made of, and what it means for human health.',
+      'I aim to secure a master’s fellowship in a relevant discipline, so I can strengthen my research expertise and contribute to impactful scientific research.',
     ],
+    photoCaption: 'Beside a mural on nature and biodiversity.',
+    photoAlt: 'Danisha Sultana standing in front of a painted mural about nature and biodiversity',
     focusLabel: 'Research focus',
-    focus: ['Microplastics', 'Food contamination', 'Agroecosystems', 'Health risk assessment', 'Environmental pollution'],
+    focus: [
+      'Microplastics',
+      'Environmental contamination',
+      'Environmental management',
+      'Heavy metals',
+      'Food safety',
+      'Health risk assessment',
+    ],
   },
 
   research: {
     label: 'Research',
     heading: 'Research experience',
-    intro: 'Research at undergraduate and graduate level, both on microplastics in the Bangladeshi food chain.',
-    status: { ongoing: 'Ongoing' },
-    meta: { msc: 'M.Sc research · JUST', bsc: 'B.Sc research · JUST' },
+    intro: 'My research follows microplastics through the Bangladeshi food chain.',
+    status: { ongoing: 'Ongoing', completed: 'Completed' },
+    role: {
+      ra: 'Research Assistant · Department of Environmental Science and Technology, JUST',
+      bsc: 'B.Sc research · Department of Environmental Science and Technology, JUST',
+    },
     // {title} and {authors} are filled from profile.js
-    posterNoteHtml: 'Presented as the poster <em>“{title}”</em> ({authors}), with Danisha as corresponding author.',
+    posterNoteHtml: 'Presented as the poster <em>“{title}”</em> ({authors}); I am the corresponding author.',
   },
 
   publications: {
     label: 'Publications',
-    heading: 'Conference & Journal Publications',
-    intro:
-      'Peer-reviewed journal articles on microplastics in food and the environment, followed by national seminars she has taken part in.',
+    heading: 'Journal Publications',
+    intro: 'Peer-reviewed articles on microplastics and heavy metals in food and the environment, newest first.',
     published: 'Published',
     type: 'Journal article',
     coAuthor: 'Co-author',
     openAccess: 'Open access',
     fields: { journal: 'Journal', publisher: 'Published on', volume: 'Volume', year: 'Year', doi: 'DOI' },
-    // {volume} and {article} are filled from profile.js
+    // {volume}, {article} and {pages} are filled from profile.js
     volumeText: '{volume}, Article {article}',
     pagesText: '{volume}, pp. {pages}',
     year: {
@@ -88,16 +104,25 @@ export default {
     },
     view: 'View Publication',
     publisherPage: 'ScienceDirect page',
-    seminarsHeading: 'Seminars & training',
-    seminarKind: { training: 'Seminar & training', workshop: 'Seminar & workshop' },
   },
 
-  activities: {
-    label: 'Activities',
-    heading: 'Research & Academic Activities',
-    intro: 'Presenting research at Jashore University of Science and Technology.',
+  conferences: {
+    label: 'Conferences',
+    heading: 'Conferences & Presentations',
+    intro: 'National conferences I have taken part in, and moments from presenting my research.',
+    kind: { poster: 'Poster presentation', participant: 'Participant' },
+    // {code}, {title} and {authors} are filled from profile.js
+    posterHtml: 'Poster {code}: <em>“{title}”</em> ({authors})',
+    presentationsHeading: 'Presentations',
     enlarge: 'Enlarge photo: {name}',
-    items: {
+    photos: {
+      conference: {
+        name: 'poster presentation at the national conference',
+        kind: 'Poster presentation',
+        caption:
+          'Discussing my poster P-11 on microplastics in commercial poultry feed at the 1st National Conference on Challenges in Environmental Science and Technology.',
+        alt: 'Danisha Sultana and a visitor discussing poster P-11 on microplastics in commercial poultry feed',
+      },
       talk: {
         name: 'research presentation',
         kind: 'Oral presentation',
@@ -105,17 +130,30 @@ export default {
         alt: 'Danisha Sultana at the lectern presenting a results slide to faculty and students in a classroom',
       },
       poster: {
-        name: 'poster presentation',
+        name: 'poster session',
         kind: 'Poster session',
-        caption: 'With her poster on microplastics in poultry feed at a postgraduate poster session.',
-        alt: 'Danisha Sultana standing beside her research poster on microplastics in poultry feed',
+        caption: 'With my poster on microplastics in poultry feed at a postgraduate poster session.',
+        alt: 'Danisha Sultana standing beside a research poster on microplastics in poultry feed',
       },
-      mural: {
-        name: 'portrait beside a biodiversity mural',
-        kind: 'Portrait',
-        caption: 'Beside a mural on nature and biodiversity.',
-        alt: 'Danisha Sultana standing in front of a painted mural about nature and biodiversity',
-      },
+    },
+  },
+
+  training: {
+    label: 'Training',
+    heading: 'Training & Courses',
+    intro: 'Hands-on instrument training and courses in environmental and safety management.',
+    durationLabel: 'Duration',
+    days: { 1: '1 day', 2: '2 days' },
+    hostLabel: 'Held by',
+  },
+
+  skills: {
+    label: 'Skills',
+    heading: 'Skills',
+    groups: {
+      analysis: 'Data analysis & GIS',
+      office: 'Office & design',
+      lab: 'Laboratory instruments (hands-on training)',
     },
   },
 
@@ -132,10 +170,10 @@ export default {
 
   contact: {
     label: 'Contact',
-    heading: 'Get in touch',
+    heading: 'Let’s connect',
     cardTitle: 'Open to research fellowships and collaboration',
     cardText:
-      'For research opportunities, fellowships or collaboration on microplastics and environmental health, reach Danisha by email or phone.',
+      'For research opportunities, fellowships or collaboration on microplastics, environmental contamination and environmental management, reach me by email or phone.',
     address: [
       'Department of Environmental Science and Technology',
       'Jashore University of Science and Technology',

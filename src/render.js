@@ -1,7 +1,9 @@
 // Renders the complete HTML page from the copy file (en.js) + profile.js.
 // No markup in this file carries visible copy of its own: every string comes from `t`.
 
-import { profile, publications, research, seminars, gallery, education } from './content/profile.js';
+import {
+  profile, publications, research, conferences, training, skills, gallery, aboutPhoto, education,
+} from './content/profile.js';
 
 const esc = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
@@ -12,6 +14,8 @@ const ICON = {
   download: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>',
   mail: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>',
   phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
   out: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>',
 };
 
@@ -53,7 +57,7 @@ function head(t, base) {
 
 function header(t) {
   const n = t.nav;
-  const links = ['about', 'research', 'publications', 'activities', 'education', 'contact']
+  const links = ['about', 'research', 'publications', 'conferences', 'training', 'skills', 'education', 'contact']
     .map((k) => `      <li><a href="#${k}">${esc(n[k])}</a></li>`)
     .join('\n');
   return `
@@ -90,6 +94,7 @@ function hero(t, base) {
           <a class="btn btn-ghost" href="${base}${profile.cvFile}" download="${profile.cvFile.split('/').pop()}" id="cv-btn">${ICON.download} ${esc(h.ctaCv)}</a>
           <a class="btn btn-ghost" href="#contact">${ICON.mail} ${esc(h.ctaContact)}</a>
         </div>
+        <p class="hero-now"><span class="mono hero-now-label">${esc(h.currentLabel)}</span><span>${fill(h.currentHtml, { title: esc(research[0].title) })}</span></p>
         <div class="facts">
           ${facts}
         </div>
@@ -102,15 +107,25 @@ function hero(t, base) {
   </section>`;
 }
 
-function about(t) {
+function about(t, base) {
   const a = t.about;
   return `${sectionOpen('about', '01', a.label, 'about-title', a.heading)}
-        <div class="about-text">
-          ${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n          ')}
-        </div>
-        <ul class="focus-list" aria-label="${esc(a.focusLabel)}">
-          ${a.focus.map((f) => `<li>${esc(f)}</li>`).join('\n          ')}
-        </ul>${sectionClose}`;
+        <div class="about-grid">
+          <div>
+            <div class="about-text">
+              ${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n              ')}
+            </div>
+            <ul class="focus-list" aria-label="${esc(a.focusLabel)}">
+              ${a.focus.map((f) => `<li>${esc(f)}</li>`).join('\n              ')}
+            </ul>
+          </div>
+          <figure class="about-photo">
+            <button type="button" class="shot-btn" data-full="${base}${aboutPhoto.src}" style="--ar: ${(aboutPhoto.width / aboutPhoto.height).toFixed(3)}" aria-label="${esc(fill(t.conferences.enlarge, { name: a.photoCaption }))}">
+              <img src="${base}${aboutPhoto.src}" width="${aboutPhoto.width}" height="${aboutPhoto.height}" loading="lazy" decoding="async" alt="${esc(a.photoAlt)}">
+            </button>
+            <figcaption>${esc(a.photoCaption)}</figcaption>
+          </figure>
+        </div>${sectionClose}`;
 }
 
 function researchSection(t) {
@@ -124,7 +139,7 @@ function researchSection(t) {
               <h3>${esc(item.title)}</h3>
               <div class="study-meta">
                 ${item.statusClass ? `<span class="status ${item.statusClass}">${esc(r.status[item.statusClass])}</span>` : ''}
-                <span class="mono">${esc(r.meta[item.id])}</span>
+                <span class="mono">${esc(r.role[item.role])}</span>
               </div>${
                 item.poster
                   ? `
@@ -182,43 +197,83 @@ function publicationsSection(t) {
           </article>`;
     })
     .join('\n');
-  const sems = seminars
-    .map(
-      (s) =>
-        `<li><span lang="en">${esc(s.title)}</span><span class="status event">${esc(p.seminarKind[s.kind])}</span></li>`
-    )
-    .join('\n            ');
   return `${sectionOpen('publications', '03', p.label, 'pubs-title', p.heading)}
         <p class="sec-intro">${esc(p.intro)}</p>
         <div class="pubs">${cards}
-        </div>
-
-        <div class="seminars">
-          <h3 class="seminars-title mono">${esc(p.seminarsHeading)}</h3>
-          <ul>
-            ${sems}
-          </ul>
         </div>${sectionClose}`;
 }
 
-function activities(t, base) {
-  const a = t.activities;
+function conferencesSection(t, base) {
+  const c = t.conferences;
+  const list = conferences
+    .map((k) => {
+      const poster = k.poster
+        ? `
+              <p class="conf-poster">${fill(c.posterHtml, { code: esc(k.poster.code), title: esc(k.poster.title), authors: esc(k.poster.authors) })}</p>`
+        : '';
+      const host = k.host ? `
+              <p class="conf-host">${esc(k.host)}</p>` : '';
+      return `
+            <li class="conf">
+              <span class="status ${k.kind === 'poster' ? 'published' : 'event'}">${esc(c.kind[k.kind])}</span>
+              <h3>${esc(k.title)}</h3>${host}${poster}
+            </li>`;
+    })
+    .join('');
   const shots = gallery
     .map((g) => {
-      const c = a.items[g.id];
+      const ph = c.photos[g.id];
       const ar = (g.width / g.height).toFixed(3);
       return `
           <figure class="shot" style="--ar: ${ar}">
-            <button type="button" class="shot-btn" data-full="${base}${g.src}" aria-label="${esc(fill(a.enlarge, { name: c.name }))}">
-              <img src="${base}${g.src}" width="${g.width}" height="${g.height}" loading="lazy" decoding="async" alt="${esc(c.alt)}">
+            <button type="button" class="shot-btn" data-full="${base}${g.src}" aria-label="${esc(fill(c.enlarge, { name: ph.name }))}">
+              <img src="${base}${g.src}" width="${g.width}" height="${g.height}" loading="lazy" decoding="async" alt="${esc(ph.alt)}">
             </button>
-            <figcaption><span class="mono cap-kind">${esc(c.kind)}</span>${esc(c.caption)}</figcaption>
+            <figcaption><span class="mono cap-kind">${esc(ph.kind)}</span>${esc(ph.caption)}</figcaption>
           </figure>`;
     })
     .join('');
-  return `${sectionOpen('activities', '04', a.label, 'act-title', a.heading)}
-        <p class="sec-intro">${esc(a.intro)}</p>
+  return `${sectionOpen('conferences', '04', c.label, 'conf-title', c.heading)}
+        <p class="sec-intro">${esc(c.intro)}</p>
+        <ol class="confs">${list}
+        </ol>
+        <h3 class="sub-title mono">${esc(c.presentationsHeading)}</h3>
         <div class="gallery" id="gallery">${shots}
+        </div>${sectionClose}`;
+}
+
+function trainingSection(t) {
+  const tr = t.training;
+  const cards = training
+    .map(
+      (k) => `
+          <li class="course">
+            <span class="course-tag mono" aria-hidden="true">${esc(k.short)}</span>
+            <h3>${esc(k.title)}</h3>
+            <p class="course-meta"><span>${ICON.pin}<span class="sr">${esc(tr.hostLabel)}: </span>${esc(k.host)}</span></p>
+            <p class="course-meta"><span>${ICON.clock}<span class="sr">${esc(tr.durationLabel)}: </span>${esc(tr.days[k.days])}</span></p>
+          </li>`
+    )
+    .join('');
+  return `${sectionOpen('training', '05', tr.label, 'training-title', tr.heading)}
+        <p class="sec-intro">${esc(tr.intro)}</p>
+        <ul class="courses">${cards}
+        </ul>${sectionClose}`;
+}
+
+function skillsSection(t) {
+  const sk = t.skills;
+  const groups = skills
+    .map(
+      (g) => `
+          <div class="skill-group">
+            <h3 class="mono">${esc(sk.groups[g.id])}</h3>
+            <ul>${g.items.map((i) => `<li>${esc(i)}</li>`).join('')}</ul>
+          </div>`
+    )
+    .join('');
+  return `${sectionOpen('skills', '06', sk.label, 'skills-title', sk.heading)}
+        <div class="skills">${groups}
         </div>${sectionClose}`;
 }
 
@@ -240,14 +295,14 @@ function educationSection(t) {
           </li>`;
     })
     .join('');
-  return `${sectionOpen('education', '05', e.label, 'edu-title', e.heading)}
+  return `${sectionOpen('education', '07', e.label, 'edu-title', e.heading)}
         <ol class="timeline">${items}
         </ol>${sectionClose}`;
 }
 
 function contact(t) {
   const c = t.contact;
-  return `${sectionOpen('contact', '06', c.label, 'contact-title', c.heading)}
+  return `${sectionOpen('contact', '08', c.label, 'contact-title', c.heading)}
         <div class="contact-card">
           <div>
             <h3>${esc(c.cardTitle)}</h3>
@@ -278,10 +333,12 @@ export function renderPage(t) {
 ${header(t)}
 
 <main id="main">${hero(t, base)}
-${about(t)}
+${about(t, base)}
 ${researchSection(t)}
 ${publicationsSection(t)}
-${activities(t, base)}
+${conferencesSection(t, base)}
+${trainingSection(t)}
+${skillsSection(t)}
 ${educationSection(t)}
 ${contact(t)}
 </main>
