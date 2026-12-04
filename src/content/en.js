@@ -37,7 +37,7 @@ export default {
     eyebrow: 'Early-career researcher · Research Assistant · JUST',
     tagline: 'Tracing microplastics through the environment',
     ledeHtml:
-      'I study how microplastics contaminate the environment and the food chain in Bangladesh, from river sediments, poultry feed and leafy vegetables to dairy products, wheat flour and bakery products, at <strong>Jashore University of Science and Technology</strong>.',
+      'I study how microplastics contaminate the environment and the food chain in Bangladesh, from river sediments, poultry feed, leafy vegetables and dairy products to the hands of informal plastic recycling workers, at <strong>Jashore University of Science and Technology</strong>.',
     ctaPublications: 'Read my publications',
     ctaCv: 'Download CV',
     ctaContact: 'Get in touch',
@@ -45,7 +45,7 @@ export default {
     links: { scholar: 'Google Scholar', linkedin: 'LinkedIn', email: 'Email' },
     currentLabel: 'Currently',
     // {title} is the current project from profile.js
-    currentHtml: '<em>{title}</em>',
+    currentHtml: 'Research Assistant on “<em>{title}</em>”',
     facts: [
       { value: '3', label: 'Journal articles' },
       { value: '2', label: 'National conferences' },
@@ -64,7 +64,7 @@ export default {
       food: {
         layer: 'Food chain',
         title: 'Microplastics in food',
-        text: 'How many microplastics reach poultry feed, wheat flour and bakery products, dairy products and leafy vegetables, and what kinds they are.',
+        text: 'How many microplastics reach poultry feed, dairy products and leafy vegetables, and what kinds they are.',
       },
       sediments: {
         layer: 'Rivers & sediments',
@@ -74,7 +74,7 @@ export default {
       health: {
         layer: 'People',
         title: 'Exposure and health risk',
-        text: 'Turning contamination data into exposure estimates and health risk assessments for the people who eat these foods.',
+        text: 'Turning contamination data into exposure estimates and health risk assessments, from people who eat these foods to informal plastic recycling workers.',
       },
       management: {
         layer: 'Practice',
@@ -106,7 +106,7 @@ export default {
   research: {
     label: 'Experience',
     heading: 'Research experience',
-    intro: 'My research follows microplastics through the Bangladeshi food chain.',
+    intro: 'My research follows microplastics through food, the environment and people’s working lives in Bangladesh.',
     status: { ongoing: 'Ongoing', completed: 'Completed' },
     role: {
       ra: 'Research Assistant · Department of Environmental Science and Technology, JUST',
@@ -195,7 +195,7 @@ export default {
     label: 'Education',
     heading: 'Academic credentials',
     items: {
-      msc: { title: 'M.Sc in Environmental Science and Technology', date: '2026 · Ongoing', extra: 'Session 2023–24' },
+      ra: { title: 'Research Assistant in Environmental Science and Technology', date: '2025 – Ongoing' },
       bsc: { title: 'B.Sc in Environmental Science and Technology', date: '2020 – 2023', scoreLabel: 'CGPA' },
       hsc: { title: 'Higher Secondary Certificate (Science)', date: '2017 – 2019', scoreLabel: 'GPA' },
       ssc: { title: 'Secondary School Certificate (Science)', date: '2017', scoreLabel: 'GPA' },

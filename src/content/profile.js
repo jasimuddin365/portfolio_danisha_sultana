@@ -96,7 +96,7 @@ export const research = [
     id: 'msc',
     level: 'RA',
     title:
-      'Microplastics Contamination in Wheat Flour and Bakery Products in Bangladesh: Occurrence, Characteristics, and Health Risk Assessment',
+      'Microplastics on the Hands of Informal Plastic Recycling Workers in Jashore, Bangladesh: Exposure Assessment, Worker Awareness and Implications for a Safe Circular Economy',
     role: 'ra',
     statusClass: 'ongoing',
   },
@@ -152,7 +152,7 @@ export const gallery = [
 
 // Institutions keep their official English names.
 export const education = [
-  { id: 'msc', institution: 'Jashore University of Science and Technology', current: true },
+  { id: 'ra', institution: 'Jashore University of Science and Technology', current: true },
   { id: 'bsc', institution: 'Jashore University of Science and Technology', score: { value: '3.54', max: '4.00' } },
   { id: 'hsc', institution: 'Sammilani Mohila Degree College, Jhikargacha, Jashore', score: { value: '4.75', max: '5.00' } },
   { id: 'ssc', institution: 'Jhikargacha Pilot Girls High School, Jhikargacha, Jashore', score: { value: '5.00', max: '5.00' } },
