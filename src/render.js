@@ -149,28 +149,39 @@ function publicationsSection(t) {
   const p = t.publications;
   const cards = publications
     .map((pub) => {
+      const doiUrl = pub.doi ? `https://doi.org/${pub.doi}` : null;
+      const viewUrl = doiUrl || pub.url;
+      const role = pub.authors && pub.authors.includes(profile.name) ? ` · ${p.coAuthor}` : '';
+      const type = `${p.type}${role}${pub.openAccess ? ` · ${p.openAccess}` : ''}`;
       const authors = pub.authors
-        .map((a) => (a === profile.name ? `<span class="me">${esc(a)}</span>` : esc(a)))
-        .join(', ');
-      const doiUrl = `https://doi.org/${pub.doi}`;
-      const type = pub.openAccess ? `${p.type} · ${p.openAccess}` : p.type;
+        ? `
+            <p class="pub-authors">${pub.authors
+              .map((a) => (a === profile.name ? `<span class="me">${esc(a)}</span>` : esc(a)))
+              .join(', ')}</p>`
+        : '';
+      const rows = [
+        pub.journal && `<dt>${esc(p.fields.journal)}</dt><dd class="pub-venue" lang="en">${esc(pub.journal)}</dd>`,
+        !pub.journal && pub.publisher && `<dt>${esc(p.fields.publisher)}</dt><dd lang="en">${esc(pub.publisher)}</dd>`,
+        pub.volume && `<dt>${esc(p.fields.volume)}</dt><dd>${esc(fill(p.volumeText, { volume: pub.volume, article: pub.article }))}</dd>`,
+        p.year[pub.id] && `<dt>${esc(p.fields.year)}</dt><dd>${esc(p.year[pub.id])}</dd>`,
+        pub.doi && `<dt>${esc(p.fields.doi)}</dt><dd><a href="${doiUrl}" target="_blank" rel="noopener" class="mono">${esc(pub.doi)}</a></dd>`,
+      ].filter(Boolean);
+      const publisherLink = pub.publisherUrl
+        ? `
+              <a class="link-arrow" href="${pub.publisherUrl}" target="_blank" rel="noopener">${esc(p.publisherPage)} ${ICON.out}</a>`
+        : '';
       return `
           <article class="pub${pub.featured ? ' featured' : ''}">
             <div class="pub-head">
               <span class="status published">${esc(p.published)}</span>
               <span class="pub-type mono">${esc(type)}</span>
             </div>
-            <h3 lang="en">${esc(pub.title)}</h3>
-            <p class="pub-authors">${authors}</p>
+            <h3 lang="en">${esc(pub.title)}</h3>${authors}
             <dl>
-              <dt>${esc(p.fields.journal)}</dt><dd class="pub-venue" lang="en">${esc(pub.journal)}</dd>
-              <dt>${esc(p.fields.volume)}</dt><dd>${esc(fill(p.volumeText, { volume: pub.volume, article: pub.article }))}</dd>
-              <dt>${esc(p.fields.year)}</dt><dd>${esc(p.year[pub.id])}</dd>
-              <dt>${esc(p.fields.doi)}</dt><dd><a href="${doiUrl}" target="_blank" rel="noopener" class="mono">${esc(pub.doi)}</a></dd>
+              ${rows.join('\n              ')}
             </dl>
             <div class="pub-foot">
-              <a class="btn btn-primary" href="${doiUrl}" target="_blank" rel="noopener">${esc(p.view)} ${ICON.out}</a>
-              <a class="link-arrow" href="${pub.publisherUrl}" target="_blank" rel="noopener">${esc(p.publisherPage)} ${ICON.out}</a>
+              <a class="btn btn-primary" href="${viewUrl}" target="_blank" rel="noopener">${esc(p.view)} ${ICON.out}</a>${publisherLink}
             </div>
           </article>`;
     })

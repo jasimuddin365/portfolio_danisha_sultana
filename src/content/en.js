@@ -40,7 +40,7 @@ export default {
     facts: [
       { value: 'B.Sc', label: 'CGPA 3.54 / 4.00' },
       { value: 'M.Sc', label: 'In progress' },
-      { value: '2 journal articles', label: 'Elsevier, 2026' },
+      { value: '3 journal articles', label: 'Co-author' },
     ],
     portraitLabel: 'Portrait of Danisha Sultana',
     portraitAlt: 'Portrait of Danisha Sultana',
@@ -75,9 +75,10 @@ export default {
     intro:
       'Peer-reviewed journal articles on microplastics in food and the environment, followed by national seminars she has taken part in.',
     published: 'Published',
-    type: 'Journal article · Co-author',
+    type: 'Journal article',
+    coAuthor: 'Co-author',
     openAccess: 'Open access',
-    fields: { journal: 'Journal', volume: 'Volume', year: 'Year', doi: 'DOI' },
+    fields: { journal: 'Journal', publisher: 'Published on', volume: 'Volume', year: 'Year', doi: 'DOI' },
     // {volume} and {article} are filled from profile.js
     volumeText: '{volume}, Article {article}',
     year: {

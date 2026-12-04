@@ -51,6 +51,16 @@ export const publications = [
     publisherUrl: 'https://www.sciencedirect.com/science/article/pii/S2665927126000304',
     openAccess: true,
   },
+  {
+    // Added from the link the owner supplied. Authors, journal, volume and DOI
+    // still need confirming from the article page before they are shown.
+    id: 'dhaka-sediments',
+    featured: false,
+    title:
+      'Co-occurrence and wet–dry season contrasts in microplastic and heavy metal ecological risk in urban river sediments of Dhaka, Bangladesh',
+    url: 'https://share.google/VKYMTKhUcsnmG19BE',
+    publisher: 'ScienceDirect (Elsevier)',
+  },
 ];
 
 // Thesis titles are kept in the language they were written in.
