@@ -123,13 +123,12 @@ export const skills = [
   { id: 'lab', items: ['GC-MS', 'FT-IR'] },
 ];
 
-// Conference and presentation photos (shown in Conferences) and the About photo.
+// Conference and presentation photos, shown in the Conferences section.
 export const gallery = [
   { id: 'conference', src: 'assets/gallery/conference-poster-p11.jpg', width: 960, height: 1280 },
   { id: 'talk', src: 'assets/gallery/thesis-presentation.jpg', width: 1600, height: 1205 },
   { id: 'poster', src: 'assets/gallery/poster-crop.jpg', width: 470, height: 940 },
 ];
-export const aboutPhoto = { src: 'assets/gallery/mural-crop.jpg', width: 444, height: 950 };
 
 // Institutions keep their official English names.
 export const education = [

@@ -2,7 +2,7 @@
 // No markup in this file carries visible copy of its own: every string comes from `t`.
 
 import {
-  profile, publications, research, conferences, training, skills, gallery, aboutPhoto, education,
+  profile, publications, research, conferences, training, skills, gallery, education,
 } from './content/profile.js';
 
 const esc = (s) =>
@@ -110,7 +110,7 @@ function hero(t, base) {
 function about(t, base) {
   const a = t.about;
   return `${sectionOpen('about', '01', a.label, 'about-title', a.heading)}
-        <div class="about-grid">
+        <div class="about-grid no-photo">
           <div>
             <div class="about-text">
               ${a.paragraphs.map((p) => `<p>${esc(p)}</p>`).join('\n              ')}
@@ -119,12 +119,6 @@ function about(t, base) {
               ${a.focus.map((f) => `<li>${esc(f)}</li>`).join('\n              ')}
             </ul>
           </div>
-          <figure class="about-photo">
-            <button type="button" class="shot-btn" data-full="${base}${aboutPhoto.src}" style="--ar: ${(aboutPhoto.width / aboutPhoto.height).toFixed(3)}" aria-label="${esc(fill(t.conferences.enlarge, { name: a.photoCaption }))}">
-              <img src="${base}${aboutPhoto.src}" width="${aboutPhoto.width}" height="${aboutPhoto.height}" loading="lazy" decoding="async" alt="${esc(a.photoAlt)}">
-            </button>
-            <figcaption>${esc(a.photoCaption)}</figcaption>
-          </figure>
         </div>${sectionClose}`;
 }
 

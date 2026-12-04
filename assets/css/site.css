@@ -282,6 +282,7 @@ footer { padding-block: 32px 40px; border-top: 1px solid var(--line); color: var
 .about-photo { margin: 22px 0 0; display: grid; gap: 10px; }
 .about-photo .shot-btn { aspect-ratio: 2 / 3; }
 .about-photo .shot-btn img { object-fit: cover; object-position: 50% 30%; }
+.about-grid.no-photo { grid-template-columns: 1fr; }
 .about-photo figcaption { font-size: 0.9rem; color: var(--muted); font-style: italic; }
 
 /* Conferences */

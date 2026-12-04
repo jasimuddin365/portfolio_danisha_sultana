@@ -59,8 +59,6 @@ export default {
       'I am currently working as a research assistant in Environmental Science and Technology at JUST. My research looks at microplastic contamination in the environment: how much is present, what it is made of, and what it means for human health.',
       'I aim to secure a master’s fellowship in a relevant discipline, so I can strengthen my research expertise and contribute to impactful research.',
     ],
-    photoCaption: 'Beside a mural on nature and biodiversity.',
-    photoAlt: 'Danisha Sultana standing in front of a painted mural about nature and biodiversity',
     focusLabel: 'Research focus',
     focus: [
       'Microplastics',
