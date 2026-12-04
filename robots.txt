@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://portfoliodanishasultana.vercel.app/sitemap.xml

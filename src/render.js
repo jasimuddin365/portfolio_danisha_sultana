@@ -56,6 +56,17 @@ function head(t, base) {
 <meta property="og:url" content="${profile.siteUrl}${m.path}">
 <meta property="og:image" content="${profile.siteUrl}/${profile.photo.src}">
 <meta name="theme-color" content="#0b5f55">
+<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: profile.name,
+  url: profile.siteUrl + '/',
+  image: `${profile.siteUrl}/${profile.photo.src}`,
+  jobTitle: 'Research Assistant',
+  affiliation: { '@type': 'CollegeOrUniversity', name: 'Jashore University of Science and Technology' },
+  knowsAbout: ['Microplastics', 'Environmental contamination', 'Environmental management'],
+  sameAs: profile.links.map((l) => l.url),
+}).replace(/</g, '\\u003c')}</script>
 <script>try{var m=localStorage.getItem('theme');if(m==='dark'||m==='light')document.documentElement.setAttribute('data-theme',m)}catch(e){}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
