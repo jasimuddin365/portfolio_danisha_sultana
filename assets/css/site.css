@@ -73,10 +73,6 @@ p { margin: 0; }
 .nav-links a:hover { color: var(--ink); background: var(--sunk); }
 .nav-links a.active { color: var(--accent); background: var(--accent-soft); }
 .nav-right { display: flex; align-items: center; gap: 8px; }
-.lang-switch { display: inline-flex; align-items: center; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 999px; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: .06em; }
-.lang-switch a, .lang-switch span { padding: 5px 9px; border-radius: 999px; text-decoration: none; color: var(--muted); line-height: 1; }
-.lang-switch a:hover { color: var(--ink); background: var(--sunk); }
-.lang-switch [aria-current="true"] { color: var(--bg); background: var(--accent); }
 .menu-btn { display: none; background: none; border: 1px solid var(--line); color: var(--ink); border-radius: 10px; width: 42px; height: 42px; cursor: pointer; }
 .menu-btn span { display: block; width: 18px; height: 2px; background: currentColor; margin: 4px auto; transition: transform .25s, opacity .2s; }
 .menu-btn[aria-expanded="true"] span:nth-child(1) { transform: translateY(6px) rotate(45deg); }

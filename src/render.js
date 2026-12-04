@@ -1,4 +1,4 @@
-// Renders one complete HTML page from a language file + profile.js.
+// Renders the complete HTML page from the copy file (en.js) + profile.js.
 // No markup in this file carries visible copy of its own: every string comes from `t`.
 
 import { profile, publications, research, seminars, gallery, education } from './content/profile.js';
@@ -26,11 +26,8 @@ const sectionClose = `
     </div>
   </section>`;
 
-function head(t, base, langs) {
+function head(t, base) {
   const m = t.meta;
-  const alternates = langs
-    .map((l) => `<link rel="alternate" hreflang="${l.meta.lang}" href="${profile.siteUrl}${l.meta.path}">`)
-    .join('\n');
   return `<!doctype html>
 <html lang="${m.lang}">
 <head>
@@ -40,8 +37,6 @@ function head(t, base, langs) {
 <meta name="description" content="${esc(m.description)}">
 <meta name="author" content="${esc(profile.name)}">
 <link rel="canonical" href="${profile.siteUrl}${m.path}">
-${alternates}
-<link rel="alternate" hreflang="x-default" href="${profile.siteUrl}/">
 <meta property="og:title" content="${esc(m.ogTitle)}">
 <meta property="og:description" content="${esc(m.ogDescription)}">
 <meta property="og:type" content="profile">
@@ -56,19 +51,11 @@ ${alternates}
 </head>`;
 }
 
-function header(t, langs, current) {
+function header(t) {
   const n = t.nav;
   const links = ['about', 'research', 'publications', 'activities', 'education', 'contact']
     .map((k) => `      <li><a href="#${k}">${esc(n[k])}</a></li>`)
     .join('\n');
-  const switcher = langs
-    .map((l) => {
-      const code = l.meta.lang.toUpperCase();
-      if (l === current) return `<span aria-current="true" lang="${l.meta.lang}">${code}</span>`;
-      const href = current.meta.path === '/' ? l.meta.path.slice(1) : '../' + l.meta.path.slice(1);
-      return `<a href="${href || './'}" hreflang="${l.meta.lang}" lang="${l.meta.lang}">${code}</a>`;
-    })
-    .join('');
   return `
 <a class="skip" href="#main">${esc(n.skip)}</a>
 
@@ -82,7 +69,6 @@ function header(t, langs, current) {
       <ul class="nav-links" id="nav-links">
 ${links}
       </ul>
-      <div class="lang-switch" role="group" aria-label="${esc(n.languageLabel)}">${switcher}</div>
       <button class="menu-btn" id="menu-btn" aria-label="${esc(n.menuOpen)}" aria-expanded="false" aria-controls="nav-links"><span></span><span></span><span></span></button>
     </div>
   </nav>
@@ -276,13 +262,13 @@ function contact(t) {
         </div>${sectionClose}`;
 }
 
-export function renderPage(t, langs) {
+export function renderPage(t) {
   const base = t.meta.path === '/' ? '' : '../'.repeat(t.meta.path.split('/').filter(Boolean).length);
   // Only the strings the page script needs at runtime, as JSON (every "<" escaped).
   const runtime = JSON.stringify({ ui: t.ui }).replace(/</g, '\\u003c');
-  return `${head(t, base, langs)}
+  return `${head(t, base)}
 <body>
-${header(t, langs, t)}
+${header(t)}
 
 <main id="main">${hero(t, base)}
 ${about(t)}

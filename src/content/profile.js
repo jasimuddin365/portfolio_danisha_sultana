@@ -1,6 +1,6 @@
-// Facts that are the same in every language: names, titles of published
+// Facts, not prose: names, titles of published
 // work, journals, identifiers, contact details and image files.
-// Wording that visitors read as prose lives in en.js / da.js.
+// Wording that visitors read as prose lives in en.js.
 
 export const profile = {
   name: 'Danisha Sultana',

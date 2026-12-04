@@ -2,10 +2,9 @@
   "name": "danisha-sultana-portfolio",
   "private": true,
   "type": "module",
-  "description": "Static bilingual portfolio of Danisha Sultana. All copy lives in src/content. Pages are rendered locally with `npm run render` and committed, so hosts serve the files as-is with no build step.",
+  "description": "Static portfolio of Danisha Sultana. All copy lives in src/content. Pages are rendered locally with `npm run render` and committed, so hosts serve the files as-is with no build step.",
   "scripts": {
-    "render": "node scripts/build.js",
-    "check-copy": "node scripts/check-copy.js"
+    "render": "node scripts/build.js"
   },
   "engines": { "node": ">=18" }
 }

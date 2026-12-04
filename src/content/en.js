@@ -1,4 +1,5 @@
-// English copy for every visible string on the site.
+// All visible copy on the site: SEO metadata, navigation, every section, buttons,
+// captions, footer and the messages the page script shows.
 // Fields ending in `Html` may contain <strong>/<em>; everything else is plain text.
 // Shared facts (names, paper titles, DOIs, contact details) live in profile.js.
 
@@ -26,7 +27,6 @@ export default {
     activities: 'Activities',
     education: 'Education',
     contact: 'Contact',
-    languageLabel: 'Language',
   },
 
   hero: {
